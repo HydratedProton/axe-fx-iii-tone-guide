@@ -1,0 +1,192 @@
+// Original line drawings. Revisions, circuit derivatives and layout-only diagrams are labeled separately.
+(() => {
+  const devices = {
+    "drive": {
+      "Rat Distortion": ["rat", "Pro Co RAT 的斜面外壳与三个旋钮", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=61", "原型外观"],
+      "Fat Rat": ["rat", "RAT 家族外壳，图示标准款", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=61", "系列外观"],
+      "PI Fuzz": ["muff", "大盒 Big Muff Pi 的三旋钮面板", "https://www.ehx.com/products/big-muff-pi/", "原型外观"],
+      "PI Fuzz - Triangle": ["muff-reissue", "Triangle Big Muff Pi 的 EHX 纪念复刻版", "https://www.ehx.com/products/triangle-big-muff-pi/", "系列外观"],
+      "PI Fuzz - Ram's Head": ["muff-reissue", "Ram’s Head Big Muff Pi 的 EHX 小盒复刻版", "https://www.ehx.com/products/rams-head-big-muff-pi/", "系列外观"],
+      "PI Fuzz - Russian": ["sovtek-deluxe", "Sovtek Deluxe Big Muff Pi 双脚钉面板", "https://www.ehx.com/products/sovtek-deluxe-big-muff-pi/", "原型外观"],
+      "PI Fuzz - Bass": ["bassmuff", "Bass Big Muff Pi 的三旋钮与拨杆", "https://www.ehx.com/products/bass-big-muff-pi/", "原型外观"],
+      "Tube Drive 3-Knob": ["butler3", "Tube Works 三旋钮 Tube Driver", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=85", "原型外观"],
+      "Tube Drive 4-Knob": ["butler4", "B. K. Butler 四旋钮 Tube Driver", "https://www.butleraudio.com/tubedriver.php", "原型外观"],
+      "Tube Drive 5-Knob": ["overlord", "Dean Markley Overlord 五旋钮面板", "https://en.audiofanzine.com/overdrive-pedal/dean-markley/Overlord-Classic-Tube-Overdrive/", "原型外观"],
+      "Super OD": ["boss3", "BOSS SD-1 的三旋钮与压板", "https://www.boss.info/us/products/sd-1/", "原型外观"],
+      "T808 OD": ["ts808", "TS808 的三旋钮与小矩形脚踏开关", "https://www.ibanez.com/usa/products/detail/ts808_99.html", "原型外观"],
+      "T808 Mod": ["ts808", "Tube Screamer 家族，图示 TS808 外壳", "https://www.ibanez.com/usa/products/detail/ts808_99.html", "系列外观"],
+      "Octave Distortion": ["octavia", "Tycobrahe Octavia 双旋钮面板", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=53", "原型外观"],
+      "Plus Distortion": ["mxr2", "MXR Distortion+ 的双旋钮与中央脚钉", "https://www.jimdunlop.com/mxr-distortion/", "原型外观"],
+      "Full OD": ["full2", "Full-Drive 家族，图示四钮双脚钉 Full-Drive 2", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=41", "系列外观"],
+      "Blues OD": ["bluesbreaker", "Marshall Bluesbreaker 的三级旋钮与斜折面板", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=19", "原型外观"],
+      "Shred Distortion": ["shredmaster", "Marshall Shredmaster 的五钮窄面板", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=71", "原型外观"],
+      "M-Zone Distortion": ["mt2", "BOSS MT-2，中间两组为同轴双旋钮", "https://www.boss.info/us/products/mt-2/", "原型外观"],
+      "Bender Fuzz": ["bender", "Tone Bender 家族的双旋钮楔形外壳", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=13", "系列外观"],
+      "BB Pre": ["xotic", "Xotic BB Preamp 的四个旋钮", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=11", "原型外观"],
+      "Master Fuzz": ["maestro", "Maestro Fuzz-Tone 的楔形外壳，图示 FZ-1A", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=45", "系列外观"],
+      "Face Fuzz": ["face", "Dallas-Arbiter Fuzz Face 的圆盘与双旋钮", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=29", "原型外观"],
+      "Eternal Love": ["eternity", "Lovepedal Eternity 的倒三角形控制布局", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=25", "原型外观"],
+      "Esoteric ACB": ["xotic", "Xotic AC Booster 的双排四钮", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=21", "原型外观"],
+      "Esoteric RCB": ["xotic", "Xotic RC Booster 的双排四钮", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=23", "原型外观"],
+      "Zen Master": ["zen", "Hermida Zendrive 的四钮面板", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=89", "原型外观"],
+      "SDD Preamp": ["sdd3000", "Korg SDD-3000 机架前面板与输入区", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=67", "系列外观"],
+      "Suhr Riot Ge (R)": ["riot", "Suhr Riot 的三个旋钮与音色拨杆", "https://www.suhr.com/product/riot/", "原型外观"],
+      "Suhr Riot LED (L)": ["riot", "Suhr Riot 的三个旋钮与音色拨杆", "https://www.suhr.com/product/riot/", "原型外观"],
+      "Suhr Riot LED/Si (M)": ["riot", "Suhr Riot 的三个旋钮与音色拨杆", "https://www.suhr.com/product/riot/", "原型外观"],
+      "Micro Boost": ["mxr1", "MXR Micro Amp 的单增益旋钮", "https://www.jimdunlop.com/mxr-micro-amp/", "原型外观"],
+      "Timothy Mid": ["timmy", "Paul Cochrane Timmy，四旋钮与中央削波拨杆", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=81", "原型外观"],
+      "Timothy Up": ["timmy", "Paul Cochrane Timmy，四旋钮与中央削波拨杆", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=81", "原型外观"],
+      "Timothy Down": ["timmy", "Paul Cochrane Timmy，四旋钮与中央削波拨杆", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=81", "原型外观"],
+      "Blackglass 7K": ["b7k", "Darkglass B7K 的七旋钮与双拨杆", "https://www.effectsdatabase.com/model/darkglass/microtubes/b7k", "原型外观"],
+      "Tone of Kings": ["king", "Analog Man King of Tone 的双通道控制布局", "https://www.analogman.com/kingtone.htm", "原型外观"],
+      "Heartpedal 11": ["od11", "Lovepedal OD11 的双排四钮", "https://www.musicradar.com/reviews/guitars/lovepedal-od11-579546", "原型外观"],
+      "Jam Ray": ["janray", "Vemuram Jan Ray 的四旋钮黄铜盒", "https://effectorbox.com/collection/vemuram-jan-ray/", "原型外观"],
+      "OD 250": ["dod", "DOD 250 系列，参照黄色复刻机外壳", "https://digitech.com/dp/overdrive-preamp-250/", "系列外观"],
+      "OD 250 Gray": ["dod", "DOD 250 系列，参照黄色复刻机外壳", "https://digitech.com/dp/overdrive-preamp-250/", "系列外观"],
+      "TS9DX +": ["ts9dx", "Ibanez TS9DX 的四旋钮面板", "https://www.ibanez.com/usa/products/detail/ts9dx_99.html", "原型外观"],
+      "TS9DX Hot": ["ts9dx", "Ibanez TS9DX 的四旋钮面板", "https://www.ibanez.com/usa/products/detail/ts9dx_99.html", "原型外观"],
+      "Box o' Crunch": ["crunch", "MI Audio Crunch Box 的三旋钮面板", "https://www.effectsdatabase.com/model/miaudio/crunchbox", "原型外观"],
+      "Horizon Precision Drive": ["horizon", "Horizon Precision Drive 四旋钮与门限指示", "https://i1484.jp/2017/12/12-2/report-33374.html", "原型外观"],
+      "Hoodoo Drive": ["voodoo", "Voodoo Lab Overdrive 的双旋钮外壳", "https://www.effectsdatabase.com/model/voodoolab/overdrive", "原型外观"],
+      "Compulsion Distortion LP": ["ocd", "Fulltone OCD 的三旋钮与 HP/LP 拨杆", "https://www.effectsdatabase.com/model/fulltone/ocd", "原型外观"],
+      "Compulsion Distortion HP": ["ocd", "Fulltone OCD 的三旋钮与 HP/LP 拨杆", "https://www.effectsdatabase.com/model/fulltone/ocd", "原型外观"],
+      "DS1 Distortion": ["boss3", "BOSS DS-1 的三旋钮与压板", "https://www.boss.info/us/products/ds-1/", "原型外观"],
+      "DS1 Distortion Mod": ["boss3", "BOSS DS-1 标准外壳，改装版沿用此布局", "https://www.boss.info/us/products/ds-1/", "系列外观"],
+      "MCMLXXXI Drive": ["drv", "1981 Inventions DRV 的横排旋钮与左下脚钉", "https://www.effectsdatabase.com/model/1981inventions/drv", "原型外观"],
+      "Sonic Drive": ["sd9m", "Ibanez SD9M，三旋钮与两个小开关", "https://www.hoshinogakki.co.jp/pdf/ibanez/manual/jp/electronics/SD9M.pdf#page=1", "原型外观"],
+      "Valve Screamer VS9": ["ts9", "Ibanez TS9 的三旋钮与宽脚踏板", "https://www.ibanez.com/usa/products/detail/ts9_99.html", "原型外观"],
+      "Maxoff 808": ["od808", "Maxon OD808 的三旋钮与圆形脚钉", "https://maxonfx.com/products/reissue-series-guitar-effects-pedals-maxon-overdrive-od808", "系列外观"],
+      "Klone Chiron": ["klon", "Klon Centaur 的宽壳与偏右脚钉", "https://www.chicagomusicexchange.com/products/klon-centaur-professional-overdrive-1997-gold-whorsie-1488840", "原型外观"],
+      "Esoteric Bass RCB": ["xotic", "Xotic 初代 RC Booster 系列的四钮布局", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=23", "系列外观"],
+      "BB Pre AT": ["xotic", "Xotic BB Preamp 家族，图示标准版四钮面板", "https://archive.axefx.fr/AxeFX%20II/Docs%20%26%20Manuals/Yeks_Guide_to_the_Fractal_Audio_Drive_Models.pdf#page=11", "系列外观"],
+      "Griddle Cake": ["hotcake", "Crowther Hot Cake 的三旋钮单通道版本", "https://www.guitar-auctions.co.uk/sale/160/388/Crowther-Audio-Hot-Cake-guitar-pedal-three-knob-version-with-options-boxed", "系列外观"],
+      "Bosom Boost": ["buxom", "Friedman Buxom Boost 五钮与 EQ 开关", "https://friedmanamplification.com/shop/pedals/buxom-boost/", "原型外观"],
+      "OD-One Overdrive": ["boss2", "BOSS OD-1 的双旋钮与压板", "https://www.boss.info/us/promos/40th_anniversary_compact_pedals/", "原型外观"],
+      "Nobelium OVD-1": ["odr", "Nobels ODR-1 家族外壳，参照三旋钮压板款", "https://nobels.de/nobels-odr-1-history/?lang=en", "系列外观"],
+      "Sunrise Splendor Hi-Cut": ["morning-glory", "JHS Morning Glory 家族，图示 V4 的三钮布局", "https://jhspedals.jp/morning-glory.html", "系列外观"],
+      "Sunrise Splendor": ["morning-glory", "JHS Morning Glory 家族，图示 V4 的三钮布局", "https://jhspedals.jp/morning-glory.html", "系列外观"],
+      "Gauss Drive": ["flux", "MESA/Boogie Flux-Drive 的四旋钮与中置脚钉", "https://www.gibson.com/en-gb/products/mesa-boogie-flux-drive?view=mesa", "原型外观"],
+      "Integral Pre": ["tc-pre", "TC Integrated Preamplifier 的纵排三旋钮", "https://www.effectsdatabase.com/model/tcelectronic/pre", "原型外观"],
+      "Colortone Booster": ["colorsound", "Colorsound Power Boost / Overdriver 家族的三旋钮长壳", "https://www.kitrae.net/music/Music_mp3_Colorsound_Sound.html", "系列外观"],
+      "Colortone OD": ["colorsound", "Colorsound Power Boost / Overdriver 家族的三旋钮长壳", "https://www.kitrae.net/music/Music_mp3_Colorsound_Sound.html", "系列外观"],
+      "MOSFET Distortion": ["mt10", "Ibanez MT10 的上二下三旋钮与偏置脚踏板", "https://www.hoshinogakki.co.jp/pdf/ibanez/catalog/1990SoundEffect.pdf#page=4", "原型外观"],
+      "Super Fuzz": ["univox", "Univox Super-Fuzz 的早期 U-1095 外壳", "https://www.effectsdatabase.com/model/univox/superfuzz", "系列外观"],
+      "77 Custom OD": ["m77", "MXR M77 四旋钮与中置按键", "https://www.jimdunlop.com/mxr-custom-badass-modified-o-d/", "原型外观"],
+      "Angry Chuck": ["angry", "JHS Angry Charlie 家族，图示 V3 的五旋钮布局", "https://jhspedals.jp/angry-charlie.html", "系列外观"],
+      "Guardian Photon Speed": ["lightspeed", "Greer Lightspeed 的三个旋钮与单脚钉", "https://www.tonebox.com/pedal/greer-amplification-lightspeed", "原型外观"],
+      "Paradigm Shifter": ["gainchanger", "Barber Gain Changer 家族，图示 SR 三钮双拨杆", "https://www.barberelectronics.com/gainchanger", "系列外观"],
+      "NoAmp Bass DI": ["tech21", "Tech 21 SansAmp Bass Driver DI 家族，图示六钮款", "https://www.tech21nyc.com/t21manuals/BassDriver-OM1.pdf#page=1", "系列外观"],
+      "NoAmp Bass Pre": ["tech21", "Tech 21 SansAmp Bass Driver DI 家族，图示六钮款", "https://www.tech21nyc.com/t21manuals/BassDriver-OM1.pdf#page=1", "系列外观"],
+      "Royal Bass DI": ["noble", "Noble 低音前级与 DI 的无脚钉机箱", "https://nobleamps.com/preamps/", "原型外观"],
+      "Swedish Metal": ["boss4", "BOSS HM-2 系列的四旋钮布局，参照 HM-2W", "https://www.boss.info/us/products/hm-2w/", "系列外观"],
+      "Mid Boost": ["funk-axis", "频谱示意，突出选定频段", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "Treble Boost": ["high-shelf", "频谱示意，突出较高频段", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "Hard Fuzz": ["clip-axis", "波形示意，幅度过大时发生削波", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "FAS LED-Drive": ["clip-axis", "波形示意，幅度过大时发生削波", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "FET Boost": ["gain-axis", "增益示意，前级放大输入信号", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "FET Preamp": ["gain-axis", "增益示意，前级放大输入信号", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "FAS Boost": ["gain-axis", "增益示意，前级放大输入信号", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "Shimmer Drive": ["gain-axis", "增益示意，前级放大输入信号", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "Bit Crusher": ["bit-axis", "量化示意，有限位深形成电平阶梯", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+      "Tape Distortion": ["tape", "开盘磁带及录放磁头示意，未指定机型", "https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf#page=41", "功能示意"],
+    },
+    "compressor": {
+      "Dynami-Comp Classic": ["mxr2", "MXR Dyna Comp 的 Output / Sensitivity 面板", "https://www.jimdunlop.com/mxr-dyna-comp-compressor/", "原型外观"],
+      "Dynami-Comp Modern": ["mxr2", "Dyna Comp 家族参照，图示经典双旋钮机型", "https://www.jimdunlop.com/mxr-dyna-comp-compressor/", "系列外观"],
+      "Dynami-Comp Soft": ["mxr2", "Dyna Comp 家族参照，图示经典双旋钮机型", "https://www.jimdunlop.com/mxr-dyna-comp-compressor/", "系列外观"],
+      "Econo-Dyno-Comp": ["mxr2", "Dyna Comp 家族参照，图示经典双旋钮机型", "https://www.jimdunlop.com/mxr-dyna-comp-compressor/", "系列外观"],
+      "JFET Studio Compressor": ["1176", "UREI / Universal Audio 1176 系列的增益旋钮、表头与按钮组", "https://media.uaudio.com/assetlibrary/1/1/1176ln_manual.pdf#page=5", "系列外观"],
+      "Citrus Juicer": ["orange-squeezer", "Dan Armstrong Orange Squeezer 插接式压缩器", "https://www.ebay.com/itm/134915715027", "系列外观"],
+      "Rockguy Compressor": ["rockman", "Rockman 便携耳放系列，图示 X100 机身", "https://rockman.fr/Products/SRD_1987.pdf#page=4", "系列外观"],
+    },
+    "chorus": {
+      "Japan CE-1 Chorus": ["ce1", "BOSS CE-1 Chorus Ensemble 的双脚钉宽机身", "https://articles.boss.info/the-legend-of-the-ce-1-and-re-201-preamps/", "原型外观"],
+      "Japan CE-1 Vibrato": ["ce1", "BOSS CE-1 Chorus Ensemble 的双脚钉宽机身", "https://articles.boss.info/the-legend-of-the-ce-1-and-re-201-preamps/", "原型外观"],
+      "Japan CE-2": ["boss2", "BOSS CE-2 的双旋钮与压板", "https://www.boss.info/us/products/ce-2w/", "原型外观"],
+      "Japan CE-2 Bass": ["ce2b", "BOSS CE-2B 增加效果电平，面板有三个旋钮", "https://cdn.roland.com/assets/media/pdf/CE-2B_OM.pdf#page=1", "原型外观"],
+      "Japan CH-1": ["boss4", "BOSS CH-1 Super Chorus 的四钮面板", "https://www.boss.info/us/products/ch-1/", "原型外观"],
+      "MX234": ["m234", "MXR M234 Analog Chorus，上排两钮、下排三钮", "https://www.jimdunlop.com/mxr-analog-chorus/", "原型外观"],
+      "MX134 Stereo": ["m134", "MXR M134 Stereo Chorus 的五旋钮宽面板", "https://www.jimdunlop.com/mxr-stereo-chorus/", "原型外观"],
+      "Small Copy": ["smallclone", "EHX Small Clone 的速率旋钮与深度拨杆", "https://www.ehx.com/products/small-clone/", "原型外观"],
+      "Dimension 1": ["dimension", "Dimension C 系列的四键界面，图示 DC-2W", "https://www.boss.info/us/products/dc-2w/", "系列外观"],
+      "Dimension 2": ["dimension", "Dimension C 系列的四键界面，图示 DC-2W", "https://www.boss.info/us/products/dc-2w/", "系列外观"],
+      "Rockguy": ["rockman", "Scholz R&D Rockman X100 便携耳机放大器", "https://rockman.fr/Products/SRD_1987.pdf#page=4", "原型外观"],
+    },
+    "phaser": {
+      "Script 45": ["mxr-script", "MXR Script Phase 45 家族的单速率控制", "https://www.jimdunlop.com/mxr-75-vintage-phase-45/", "系列外观"],
+      "Script 90": ["mxr-script", "MXR Phase 90 家族的单速率控制", "https://www.jimdunlop.com/mxr-phase-90/", "系列外观"],
+      "Block 90": ["mxr1", "MXR Phase 90 家族的单速率控制", "https://www.jimdunlop.com/mxr-phase-90/", "系列外观"],
+      "Stripe 90": ["evh90", "MXR EVH Phase 90 的单旋钮、条纹与 Script 按键", "https://www.jimdunlop.com/mxr-evh-phase-90/", "原型外观"],
+      "Naughty Rock": ["badstone", "EHX Bad Stone 家族，图示现代三旋钮手动/自动款", "https://www.ehx.com/products/bad-stone/", "系列外观"],
+      "Mutated Twin-Phaser": ["biphase", "Musitronics Mu-Tron Bi-Phase 的双相位控制区", "https://mu-tron.com/vintage-musitronics/mu-tron-bi-phase/", "原型外观"],
+      "Classic Vibe": ["dejavibe", "Fulltone Deja’Vibe 系列，参照带大速率旋钮的 Mini 系列", "https://www.fulltoneusa.com/products/mini-dejavibe-mkii", "系列外观"],
+      "Virtuoso Phaser": ["mp1", "Maestro MP-1 的两侧控制轮与中央踩压板", "https://www.synfo.nl/servicemanuals/Maestro/MAESTRO-PHASER_SERVICE_MANUAL.pdf#page=1", "原型外观"],
+      "Treadle Phaser": ["pfa", "Morley PFA Pro Phaser 的大型摇板与侧面调节", "https://www.creamcitymusic.com/vintage-morley-model-pfa-pro-phaser-pedal/", "原型外观"],
+    },
+    "flanger": {
+      "BBF-2": ["boss4", "BOSS BF-2 Flanger 的四旋钮控制区", "https://www.boss.info/us/products/bf-2/", "原型外观"],
+      "MXF-117": ["m117", "MXR 四钮宽体 Flanger，参照 M117R", "https://www.jimdunlop.com/mxr-flanger/", "系列外观"],
+      "Electric Mystery": ["mistress", "Electric Mistress 家族，参照新版 Deluxe 三钮面板", "https://www.ehx.com/products/deluxe-electric-mistress/", "系列外观"],
+      "Deluxe Mystery": ["mistress", "Electric Mistress 家族，参照新版 Deluxe 三钮面板", "https://www.ehx.com/products/deluxe-electric-mistress/", "系列外观"],
+    },
+    "delay": {
+      "2290 w/ Modulation": ["rack-delay", "TC Electronic 2290 系列的显示区与数字键组", "https://vintageking.com/tc-electronic-2290-digital-delay-512126-vintage", "系列外观"],
+      "Deluxe Mind Guy": ["deluxememory", "EHX Deluxe Memory Man 家族，图示现代六钮款", "https://www.ehx.com/products/deluxe-memory-man/", "系列外观"],
+      "Stereo Mind Guy": ["deluxememory", "EHX Deluxe Memory Man 家族，图示现代六钮款", "https://www.ehx.com/products/deluxe-memory-man/", "系列外观"],
+      "Graphite Copy Delay": ["carbon", "MXR Carbon Copy 的三旋钮与调制按键", "https://www.jimdunlop.com/mxr-carbon-copy-analog-delay/", "原型外观"],
+      "DM-Two Delay": ["boss3", "BOSS DM-2 家族的三旋钮与压板，参考 DM-2W", "https://www.boss.info/us/products/dm-2w/", "系列外观"],
+    },
+    "wah": {
+      "Cry Babe": ["wah", "Dunlop Cry Baby 家族的摇板与铰轴", "https://www.jimdunlop.com/cry-baby-standard-wah/", "系列外观"],
+      "VX845": ["wah", "VOX V845 的橡胶摇板与下壳", "https://voxamps.com/product/v845-wah-pedal/", "原型外观"],
+      "VX846": ["wah-vox", "VOX V846-HW 的金属饰边摇板", "https://voxamps.com/product/v846-hw-wah-pedal/", "原型外观"],
+      "Clyde": ["wah-vox", "VOX 摇板式 Wah 家族，图示 V846-HW", "https://voxamps.com/product/v846-hw-wah-pedal/", "系列外观"],
+      "Mortal": ["morley", "Morley 摇板式 Wah 家族，参照早期镀铬 Power Wah", "https://www.morleyproducts.com/the-morley-history/", "系列外观"],
+      "Color-Tone": ["colorsound-wah", "Colorsound Wah-Wah 的长摇板与折叠式壳体", "https://evolutionmusicstore.com/products/1970s-colorsound-the-original-wah-wah-wah-pedal", "系列外观"],
+      "Paragon": ["para", "Tycobrahe Parapedal 的两块防滑踏垫", "https://artsandculture.google.com/asset/tycobrahe-parapedal-wah-wah-effect-pedal-tycobrahe-sound-company/pgET1nHfPS1QkA?hl=en", "原型外观"],
+    },
+    "rotary": {
+      "Rotary": ["leslie", "Leslie 木质旋转箱系列，参照 122 的上下百叶窗", "https://hammondorganco.com/products/leslie-speakers/122-147-981-147a", "系列外观"],
+    },
+    "cab": {
+      "4x12 1960TV": ["cab-mtv", "Marshall 1960TV 加高斜面箱体", "https://www.marshall.com/us/en/product/1960tv-4x12-tall-angled-cabinet", "原型外观"],
+      "4x12 1960B T1221 Pre-Rola": ["cab-mb", "Marshall 1960B 直面箱体系列", "https://www.marshall.com/us/en/product/1960b-4x12-base-cabinet", "系列外观"],
+      "4x12 1960B T75": ["cab-mb", "Marshall 1960B 直面箱体系列", "https://www.marshall.com/us/en/product/1960b-4x12-base-cabinet", "系列外观"],
+      "4x12 1960B Creamback": ["cab-mb", "Marshall 1960B 直面箱体系列", "https://www.marshall.com/us/en/product/1960b-4x12-base-cabinet", "系列外观"],
+      "4x12 Recto Slant": ["cab-rec-a", "MESA Rectifier 系列的斜面 4×12 箱体", "https://www.gibson.com/products/mesa-boogie-4x12-rectifier-standard-slant-cabinet-black-taurus", "系列外观"],
+      "4x12 Recto Straight": ["cab-rec-s", "MESA Rectifier 系列的直面 4×12 箱体", "https://www.gibson.com/products/mesa-boogie-4x12-rectifier-standard-straight-cabinet-black-taurus", "系列外观"],
+      "8x10 SV Bass": ["cab-svt", "Ampeg SVT-810 系列高箱体，参照 Heritage SVT-810E", "https://ampeg.com/products/heritage/svt810e/", "系列外观"],
+    },
+    "graphic-eq": {
+      "7 Band Pedal": ["ge7", "BOSS GE-7 的七条频带推子与总电平推子", "https://www.boss.info/global/products/ge-7/", "原型外观"],
+      "7 Band Bass Pedal": ["ge7", "BOSS GE-7B 的七条低音频带推子与总电平推子", "https://en.audiofanzine.com/bass-eq-enhancer/boss/GE-7B/user_reviews/", "原型外观"],
+      "4 Band JMPre-1": ["jmp1", "Marshall JMP-1 MIDI 机架前级的面板", "https://www.drtube.com/marshall-jmp1/", "系列外观"],
+    },
+    "pitch": {
+      "Classic Whammy": ["whammy", "DigiTech Whammy 系列，图示第五代的摇板与模式选择区", "https://digitech.com/dp/whammy/", "系列外观"],
+    },
+    "reverb": {
+      "Spring: Tube Spring": ["spring-unit", "Fender 6G15 独立弹簧混响机，图示 1963 年实物", "https://www.garysguitars.com/catalog/1963-fender-reverb-tank-model-6g15", "原型外观"],
+    },
+  };
+
+  const speakerLayouts = new Set(['1x8', '1x10', '1x12', '1x15', '2x10', '2x12', '4x10', '4x12', '8x10']);
+
+  window.ATLAS_EFFECT_ART = (block, item) => {
+    const id = typeof block === "string" ? block : block?.id;
+    const name = typeof item === "string" ? item : item?.name;
+    if (!name) return null;
+    const reference = Object.hasOwn(devices, id) && Object.hasOwn(devices[id], name) && devices[id][name];
+    if (reference) {
+      const [symbol, label, source, kind] = reference;
+      return {file: "effects", symbol, label, source, kind};
+    }
+    if (id !== "cab") return null;
+    const speaker = /^(\d+)[x×](\d+)\s/i.exec(name);
+    const layout = speaker && speaker[1] + "x" + speaker[2];
+    if (!speakerLayouts.has(layout)) return null;
+    const label = speaker[1] + " 只 " + speaker[2] + " 英寸扬声器，数量与口径示意";
+    const source = item?.source || "https://wiki.fractalaudio.com/wiki/index.php?title=Cab_models";
+    return {file: "effects", symbol: "cab-" + layout, label, source, kind: "配置示意"};
+  };
+})();

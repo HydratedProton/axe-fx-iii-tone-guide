@@ -1,0 +1,91 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #111a16;
+    --panel: #1a2720;
+    --ink: #eaf2ea;
+    --muted: #b3c5b8;
+    --line: #415549;
+    --accent: #acea99;
+    --a: #9cdbac;
+    --dark: #0c1610;
+    --field: #15211a;
+    --field-border: #748d7c;
+    --surface-raised: #24342b;
+    --focus: #b3ee9e;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23bfd1c3' stroke-width='1.6'/%3E%3C/svg%3E");
+    accent-color: var(--accent);
+  }
+
+  body { background-color: var(--paper); color: var(--ink); }
+  ::selection { background: #b4e29f; color: #17271b; }
+
+  :is(a, button, input, select, summary):focus-visible {
+    outline-color: var(--focus);
+  }
+  .irnote summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .skip { background: var(--panel); color: var(--ink); }
+  header { background: var(--dark); border-color: var(--line); }
+  footer { background: var(--dark); color: var(--muted); }
+
+  .card, .rowitem, .work, .modelbox, .paramrow, .guidebox,
+  .indexmodes button, .tabs a, .clearbutton {
+    background-color: var(--panel);
+    border-color: var(--line);
+  }
+  .card:hover, .rowitem:hover, .clearbutton:hover, .morebutton:hover, .irbar button:hover,
+  .indexmodes button:hover, .tabs a:hover {
+    border-color: var(--a);
+  }
+  .indexmodes button[aria-pressed="true"], .tabs a.active {
+    color: #102319;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .search, select, .irfilters input, .irfilters select {
+    color: var(--ink);
+    background-color: var(--field);
+    border-color: var(--field-border);
+  }
+  select, .irfilters select {
+    background-image: var(--chevron);
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+  }
+  select option { background-color: var(--field); color: var(--ink); }
+  .search:focus-within { outline-color: var(--focus); }
+  input::placeholder { color: #afc0b3; opacity: 1; }
+  kbd { background-color: var(--surface-raised); color: var(--muted); border-color: var(--line); }
+
+  .board {
+    background-color: #35443a;
+    background-color: color-mix(in srgb, var(--tint, #dce7de) 18%, #18271f);
+    background-image: linear-gradient(90deg, #bbd7c012 1px, transparent 1px),
+                      linear-gradient(#bbd7c012 1px, transparent 1px);
+  }
+  .code { color: #e1efe2; }
+  .fakeicon { background: #1c382a; color: #e3f4e5; border-color: #73927e; }
+  .cardfoot { border-color: var(--line); }
+  .links, .ref, .smalllink, .irnote a, .irnav a:last-child { color: var(--a); }
+  .pill, .modeljump {
+    background-color: #273d2d;
+    color: #c5efbe;
+    border-color: #526e5a;
+  }
+  .pill:hover, .modeljump:hover { background-color: #304c39; border-color: var(--a); }
+  .morebutton, .irbar button { color: var(--ink); border-color: var(--field-border); }
+
+  dialog { background: var(--paper); border-color: var(--field-border); box-shadow: 0 24px 80px #000a; }
+  dialog::backdrop { background: #030c08c4; }
+  .dhero { background: linear-gradient(110deg, #1e3528, #293f34); }
+  .dactions button { border-color: #8ea997; }
+  .tabs { background-color: var(--surface-raised); border-color: var(--line); }
+  .detailbody h4 { color: var(--ink); }
+  .condition, .range { color: #b9d0c0; }
+  .dsearch { background-color: var(--paper); }
+
+  .irnav, .irnote, .irrow { border-color: var(--line); }
+  .irhead { border-color: var(--field-border); }
+  .irhead, .ircount, .irrow code, .irrow small, .irwrap .empty { color: var(--muted); }
+}

@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="amp" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M43 20v-3q0-5 5-5h24q5 0 5 5v3"/>
+      <rect x="12" y="20" width="96" height="43" rx="5"/>
+      <path d="M13 44h94M20 63v4h11v-4m58 0v4h11v-4M23 28h43m-43 6h43"/>
+      <circle cx="23" cy="53" r="2.3"/><circle cx="43" cy="53" r="3.2"/>
+      <circle cx="58" cy="53" r="3.2"/><circle cx="73" cy="53" r="3.2"/>
+      <path d="M91 54h7m-3-3v5"/>
+    </g>
+  </symbol>
+  <symbol id="cab" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="27" y="8" width="66" height="61" rx="4"/>
+      <path d="M28 19l10-10m44 0 10 10M28 58l10 10m44 0 10-10"/>
+      <circle cx="47" cy="26" r="10"/><circle cx="73" cy="26" r="10"/>
+      <circle cx="47" cy="51" r="10"/><circle cx="73" cy="51" r="10"/>
+      <g stroke-width="2"><circle cx="47" cy="26" r="3"/><circle cx="73" cy="26" r="3"/>
+        <circle cx="47" cy="51" r="3"/><circle cx="73" cy="51" r="3"/></g>
+    </g>
+  </symbol>
+  <symbol id="drive" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M36 11h48l6 49-5 8H35l-5-8zM31 59h58"/>
+      <circle cx="48" cy="24" r="5"/><circle cx="71" cy="24" r="5"/>
+      <path d="M48 24l2-3m21 3-1-3m-17 18h16M23 40h10m54-3h9"/>
+      <ellipse cx="60" cy="49" rx="6" ry="4"/>
+    </g>
+  </symbol>
+  <symbol id="delay" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 51h10l5-33 6 43 5-20 4 10h7m1 0h6l4-23 5 29 4-13 3 7h7m2 0h5l3-15 4 20 3-10 3 5h11"/>
+      <path d="M23 68h39m-5-4 5 4-5 4"/>
+    </g>
+  </symbol>
+  <symbol id="reverb" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M17 59V22l36-12 49 14v35L66 69zM17 22l49 15 36-13m-36 13v32"/>
+      <path d="M29 47q6-6 0-12m9 17q11-11 0-21m10 24q14-14 0-28M79 45l12-4m-12 12 12-4"/>
+    </g>
+  </symbol>
+  <symbol id="pitch" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="29" cy="55" rx="10" ry="6" transform="rotate(-16 29 55)"/><path d="M38 53V28l11-3"/>
+      <ellipse cx="69" cy="38" rx="10" ry="6" transform="rotate(-16 69 38)"/><path d="M78 36V13l11-3"/>
+      <path d="M54 60q21 1 38-19m-10 1 11-3-1 11"/>
+    </g>
+  </symbol>
+  <symbol id="nam" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="28" y="14" width="64" height="49" rx="6"/>
+      <path d="M40 8v6m13-6v6m14-6v6m13-6v6m-40 49v6m13-6v6m14-6v6m13-6v6M20 27h8m-8 12h8m-8 12h8m64-24h8m-8 12h8m-8 12h8"/>
+      <circle cx="43" cy="39" r="4"/><circle cx="60" cy="26" r="4"/><circle cx="60" cy="51" r="4"/><circle cx="77" cy="39" r="4"/>
+      <path d="m47 36 9-7m-9 13 9 7m8-20 9 7m-9 13 9-7"/>
+    </g>
+  </symbol>
+  <symbol id="compressor" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M22 53q0-31 38-34 38 3 38 34l-10 7H32zM33 48l5-3m5-12 3 5m14-11v6m17 0-3 5m13 10-5-3"/>
+      <path d="m60 52 13-15"/><circle cx="60" cy="52" r="3.2"/><path d="M42 67h36"/>
+    </g>
+  </symbol>
+  <symbol id="in" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 49h11m0-8h19l6 4h17l6 4-6 4H46l-6 4H21zM32 41v16m7-15v14m17-11v8"/>
+      <path d="M82 25h17v39H82V53m0-8V25M48 26h26m-7-7 7 7-7 7"/>
+    </g>
+  </symbol>
+  <symbol id="out" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M20 28h16l17-14v47L36 48H20zM35 29v18"/>
+      <path d="M66 29q9 9 0 19m11-28q18 18 0 37m13-47q25 27 0 56"/>
+    </g>
+  </symbol>
+  <symbol id="chorus" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M11 28h9q7 0 13-9 8-13 17 1t19 0 18-1q6 9 14 9h8"/>
+      <path d="M11 39h13q7 0 13-9 8-13 17 1t19 0 18-1q5 9 12 9h6"/>
+      <path d="M11 50h17q7 0 13-9 8-13 17 1t19 0 18-1q5 9 12 9h2"/>
+      <path d="M24 61q9 5 19 0m11 0q9 5 19 0m11 0q9 5 19 0" stroke-width="2"/>
+    </g>
+  </symbol>
+  <symbol id="crossover" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13 62h94M20 17h11c16 0 25 8 34 20s18 19 36 19M20 56h11c16 0 25-7 34-19s18-20 36-20"/>
+      <path d="M65 13v12m0 22v10" stroke-dasharray="3 5"/>
+    </g>
+  </symbol>
+  <symbol id="dnd" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 50h8c4 0 4-7 8-7s4 7 8 7 4-14 10-14 5 14 11 14h2l6-24h10l6 24h4l6-24h10l6 24h4"/>
+      <path d="M21 65q23-1 37-11m5-36h37" stroke-dasharray="4 5"/>
+    </g>
+  </symbol>
+  <symbol id="enhancer" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M15 39h9l5-8 5 16 5-16 6 16 6-8h18l6-8 5 16 5-16 5 16 5-8h10"/>
+      <path d="M51 24 23 15m5 9-7-10 12-2m36 12 28-9m-5 9 7-10-12-2M53 58l-24 7m38-7 24 7"/>
+    </g>
+  </symbol>
+  <symbol id="filter" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M16 17v45h90M21 32h28c12 0 14-12 20-12 9 0 8 11 16 23l12 14"/>
+      <path d="M69 30v25" stroke-width="2.4" stroke-dasharray="3 5"/>
+    </g>
+  </symbol>
+  <symbol id="flanger" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="35" cy="28" r="17"/><circle cx="82" cy="28" r="17"/>
+      <g stroke-width="2.4"><circle cx="35" cy="28" r="5"/><circle cx="82" cy="28" r="5"/>
+        <path d="m28 18 4 5m13 3-5 1m-8 12 1-5m42-16 4 5m13 3-5 1m-8 12 1-5"/>
+      </g>
+      <path d="m22 39 21 16h32l20-17M46 55l3 9h20l3-9"/>
+    </g>
+  </symbol>
+  <symbol id="formant" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M16 21q18-12 29-13c-1 9 3 14 9 21l-8 4 2 6-9 2 8 5c-2 7-6 10-13 10l-4 11"/>
+      <path d="M52 55h4q4 0 6-15t6 0 7 0 7 0 7 0 7 0q3-13 7 15h4"/>
+    </g>
+  </symbol>
+  <symbol id="gate" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M11 46h6l4-5 4 9 4-8 4 5h7l6-24 5 35 6-18 4 6h10"/>
+      <path d="M74 15v48m-7 0h14M78 42l12-21m-3 0 5-2 2 5m-11 23h24"/>
+      <path d="M13 32h26" stroke-dasharray="3 5" stroke-width="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="geq" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M22 16v10m0 10v27m19-47v25m0 10v12m19-47v33m0 10v4m19-47v25m0 10v12m19-47v10m0 10v27"/>
+      <path d="M17 26h10v10H17zm19 15h10v10H36zm19 8h10v10H55zm19-8h10v10H74zm19-15h10v10H93z"/>
+    </g>
+  </symbol>
+  <symbol id="ir" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 17v43l24-21zM47 42h5l4-29 5 52 5-34 5 22 5-16 5 10 5-7 5 4h13"/>
+    </g>
+  </symbol>
+  <symbol id="looper" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M28 30c4-12 17-18 32-18 20 0 34 9 37 22m5-10-4 12-12-4M91 50c-5 10-17 16-31 16-19 0-33-8-37-21m-5 9 4-12 12 4"/>
+      <path d="M50 27v25l22-13z"/>
+    </g>
+  </symbol>
+  <symbol id="megatap" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 60h96M19 60V17m12 43V22m10 38V27m9 33V30m8 30V32m7 28V35m7 25V37m7 23V39m7 21V41m7 19V43m7 17V45"/>
+      <path d="M25 13q28 7 72 24" stroke-width="2.1" stroke-dasharray="4 5"/>
+    </g>
+  </symbol>
+  <symbol id="mixer" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M25 13h70l12 52H13zM29 23h8m14 0h8m14 0h8"/>
+      <path d="m33 32-1 6m-1 8-1 11m23-25-1 12m-1 8v5m23-25 1 4m2 8 2 13"/>
+      <path d="M25 38h13l-1 7H24zm21 6h13v7H45zm23-8h13l2 7H70z"/>
+    </g>
+  </symbol>
+  <symbol id="mbc" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M15 47h24m-24-7h24m-24-7h24m8 14h25m-25-7h25m8 7h24m-24-7h24m-24-7h24m-24-7h24"/>
+      <path d="M27 12v13m-5-5 5 5 5-5m28-5v16m-5-5 5 5 5-5m27-21v11m-5-5 5 5 5-5"/>
+      <path d="M16 57h22m10 0h23m10 0h22m-61-6v12m34-12v12" stroke-width="2.2"/>
+    </g>
+  </symbol>
+  <symbol id="mux" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M17 18h22m-22 20h22m-22 20h22m41-20h24"/>
+      <circle cx="45" cy="18" r="4"/><circle cx="45" cy="38" r="4"/><circle cx="45" cy="58" r="4"/><circle cx="75" cy="38" r="5"/>
+      <path d="M71 35 50 21m17 32-6 5m-2-9-6 5" stroke-width="2.8"/>
+    </g>
+  </symbol>
+  <symbol id="multitap" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13 53h93M28 53V20m20 33V36m22 17V24m22 29V40"/>
+      <circle cx="28" cy="17" r="4"/><circle cx="48" cy="32" r="4"/><circle cx="70" cy="20" r="4"/><circle cx="92" cy="36" r="4"/>
+      <path d="M27 59v5h66v-5" stroke-width="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="peq" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M11 50h17c11 0 16-6 21-19 2-6 4-10 7-12m9 0c5 3 7 14 11 21 4 8 8 10 17 10h16"/>
+      <circle cx="60" cy="17" r="4.5"/><path d="M60 27v26" stroke-dasharray="3 5" stroke-width="2.2"/>
+      <path d="M39 64h42m-36-5-6 5 6 5m30-10 6 5-6 5"/>
+    </g>
+  </symbol>
+  <symbol id="phaser" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 44c10 0 12-25 24-25s14 38 27 38 16-32 28-32 12 13 17 13"/>
+      <path d="M12 53c13 0 17-21 28-21s17 27 28 27 18-20 32-20" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <path d="M48 16h17m-5-5 5 5-5 5"/>
+    </g>
+  </symbol>
+  <symbol id="plex" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="26" cy="21" r="6"/><circle cx="26" cy="58" r="6"/><circle cx="93" cy="21" r="6"/><circle cx="93" cy="58" r="6"/>
+      <path d="M32 21h55M32 58h55M31 25l20 11m15 8 22 12M31 54l57-29M26 29v21m67-21v21"/>
+      <path d="m48 26 7-5-7-5m26 37-7 5 7 5" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="rta" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M17 14v49h91M25 55V43m9 12V31m9 24V17m9 38V25m9 30V34m9 21V20m9 35V38m9 17V32m9 23V45" stroke-width="3.6"/>
+      <path d="M23 36h4m5-11h4m5-14h4m5 8h4m5 9h4m5-14h4m5 18h4m5-6h4m5 13h4" stroke-width="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="resonator" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M43 12v23q0 14 14 16v15h7V51q14-2 14-16V12h-7v22q0 10-11 10T50 34V12z"/>
+      <path d="M34 18q-6 8 0 16m-9-21q-9 13 0 26m62-21q6 8 0 16m9-21q9 13 0 26" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="ring" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="61" cy="40" r="14"/><path d="m55 34 12 12m0-12-12 12M61 12v14m14 14h32"/>
+      <path d="M11 40q5-14 10 0t10 0 10 0h6M41 13q5-9 10 0h10"/>
+    </g>
+  </symbol>
+  <symbol id="rotary" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M58 34c-7-9-14-14-29-17l-6 14c15 0 23 3 31 9m8 4c7 9 14 14 29 17l6-14c-15 0-23-3-31-9"/>
+      <circle cx="60" cy="39" r="6"/><path d="M75 17q20 2 26 14m-1-9 2 10-10-2m-49 31q-20-2-26-14m1 9-2-10 10 2"/>
+    </g>
+  </symbol>
+  <symbol id="midi" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="59" cy="39" r="28"/>
+      <path d="M43 53a22 22 0 1 1 32 0M54 65v-6h10v6"/>
+      <circle cx="43" cy="40" r="2.6"/><circle cx="48" cy="29" r="2.6"/><circle cx="59" cy="24" r="2.6"/>
+      <circle cx="70" cy="29" r="2.6"/><circle cx="75" cy="40" r="2.6"/>
+    </g>
+  </symbol>
+  <symbol id="send" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13 54h30m10 0h52M48 49V35q0-12 14-12h34m-8-8 9 8-9 8"/>
+      <circle cx="48" cy="54" r="5"/>
+    </g>
+  </symbol>
+  <symbol id="return" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 54h55m10 0h30M18 22h39q15 0 15 15v8m-7-7 7 8 7-8"/>
+      <circle cx="72" cy="54" r="5"/>
+    </g>
+  </symbol>
+  <symbol id="synth" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="17" y="14" width="86" height="49" rx="4"/><path d="M18 33h84M26 25h13l4-7 4 10 4-6h10"/>
+      <circle cx="75" cy="24" r="2.8"/><circle cx="89" cy="24" r="2.8"/>
+      <path d="M32 34v16h7V34m-4 16v12m11-28v16h7V34m-4 16v12m13-28v29m9-29v16h7V34m-4 16v12m11-28v16h7V34m-4 16v12"/>
+    </g>
+  </symbol>
+  <symbol id="tentap" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 53h94m-88 0V24m9 29V29m9 24V33m9 20V37m9 16V40m9 13V27m9 26V32m9 21V36m9 17V40m9 13V44"/>
+      <path d="M19 60v5h37v-5m9 0v5h37v-5"/>
+    </g>
+  </symbol>
+  <symbol id="tonematch" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 47V22m0 25h34m-29-9 7-10 7 8 7-15 5 2M73 47V22m0 25h34m-29-9 7-10 7 8 7-15 5 2"/>
+      <path d="M50 30h15m-15 8h15M25 59l5 5 9-10m46 5 5 5 9-10"/>
+    </g>
+  </symbol>
+  <symbol id="tremolo" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 39h5m5-5v10m6-18v26m6-34v42m6-38v34m6-25v16m6-11v6m6-4v2m6-4v6m6-11v16m6-25v34m6-38v42m6-35v28m6-20v12m6-6h7"/>
+      <path d="M20 20q14-20 28 0m21 0q14-20 28 0" stroke-width="2.2"/>
+    </g>
+  </symbol>
+  <symbol id="vocoder" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="20" y="11" width="21" height="32" rx="10"/><path d="M14 32q0 17 17 17t16-17m-16 17v11m-9 0h18m8-20h12"/>
+      <path d="M61 55V25h41v30zM69 26v15h5V26m-3 15v13m10-28v28m6-28v15h5V26m-2 15v13"/>
+    </g>
+  </symbol>
+  <symbol id="volume" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M20 47 89 30l10 12-10 9-69 10zM20 61l5 5 69-9 6-5-1-10M28 48l56-13"/>
+      <path d="M30 27q15-12 31-13m-7-4 9 3-6 8"/><circle cx="75" cy="48" r="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="wah" viewBox="0 0 120 78">
+    <g stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m26 42 59-25 11 9-61 28-9-5zm9 12v7l63-14v-8l-30 2m-37 6 4 7"/>
+      <path d="m39 38 8 5m4-10 8 5m4-10 8 5m4-10 8 5m-37 30 12-10"/><circle cx="65" cy="46" r="3.2"/>
+    </g>
+  </symbol>
+</svg>
