@@ -40,6 +40,18 @@ dialog{color:var(--ink);width:min(900px,calc(100% - 28px));max-height:90dvh;bord
 @media (prefers-color-scheme: dark) {
   .shelf-icon { background: color-mix(in srgb, var(--tint) 20%, #18271f); }
 }
+/* Model distinction notes */
+.difference{padding:10px 12px;border-left:3px solid var(--a);background:#edf5eb;color:var(--ink)}
+.comparison-note{margin:12px 0 16px;padding:12px 14px;border:1px solid #b7cdb9;border-radius:7px;background:#edf5eb}
+.comparison-note strong{display:block;color:var(--a);font-size:14px;letter-spacing:.03em}
+.comparison-note p{margin-top:4px}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 16px}
+.compare-card{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.compare-card:hover,.compare-card:focus-visible{border-color:var(--a)}
+.compare-card strong{display:block;color:var(--a);font-size:15px}
+.compare-card p{margin-top:4px;color:var(--muted);font-size:14px;line-height:1.5}
+@media (prefers-color-scheme: dark){.difference,.comparison-note{background:#1d3025;border-color:#567b5e;color:var(--ink)}}
+
 @media (max-width: 590px) {
   .shelf-crumbs { gap: .45rem; }
   .shelf-card { min-height: 3.2rem; }

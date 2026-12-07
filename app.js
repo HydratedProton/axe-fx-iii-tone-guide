@@ -85,7 +85,7 @@ const contains=(hay,words)=>words.every(w=>hay.includes(w));
 const workText=w=>norm([w.title,w.detail,w.scope,w.equipment,w.label,...w.targets.map(t=>t.b.name+' '+t.b.zh+' '+(t.m?.name||''))].join(' '));
 works.forEach(w=>w.search=workText(w));
 const nameText=b=>[b.name,b.zh,b.code,categories[b.category]].join(' ');
-const describe=m=>[m.name,m.prototype,m.tone,str(m.styles),m.group,m.condition].join(' ');
+const describe=m=>[m.name,m.prototype,m.tone,m.difference,str(m.styles),m.group,m.condition].join(' ');
 const paramText=p=>[p.name,p.group,p.detail,p.condition,p.range].join(' ');
 modelRows.forEach(r=>{
  const families=[modelFamily(r.b,r.item,modelAxis(r.b))];
@@ -123,7 +123,7 @@ function rowHTML(r){
  const url=m?knobPath(b,m,item):itemPath(b,item,type);
  return '<a class="rowitem'+(model?' illustrated-row':'')+'" href="'+url+'">'+(model?modelThumbnail(b,item):'')+
   '<div class="rowcopy"><span class="meta">'+esc(m?b.name+' · '+m.name:b.name)+' · '+esc(item.group||b.zh)+'</span><strong>'+
-  esc(item.name)+'</strong><p>'+esc(model?item.prototype+' · '+item.tone:item.detail)+'</p></div></a>';
+  esc(item.name)+'</strong><p>'+esc(model?item.prototype+' · '+item.tone+(item.difference?' · '+item.difference:''):item.detail)+'</p></div></a>';
 }
 function moreBtn(id,rem,n,unit){return rem>0?'<button class="morebutton" id="'+id+'">再显示 '+Math.min(rem,n)+' '+unit+'</button>':'';}
 function renderList(){
@@ -163,6 +163,17 @@ function renderDetailHead(b,title,sub,active,model){
  el('dtabs').innerHTML='<div class="tabs" aria-label="模块内导航">'+Object.entries(tabs).map(([k,label])=>'<a class="'+(active===k?'active':'')+'" href="'+path(b,k)+'">'+label+(k==='models'?' '+b.models.length:k==='params'?' '+b.params.length:'')+'</a>').join('')+'</div>';
 }
 function paramBox(b,p,extra=false,m=null){return '<article class="paramrow"><a href="'+(m?knobPath(b,m,p):itemPath(b,p,'param'))+'"><strong>'+esc(p.name)+'</strong></a><p>'+esc(p.detail)+'</p>'+(p.condition?'<div class="condition">适用条件　'+esc(p.condition)+'</div>':'')+(p.range?'<div class="range">范围／选项　'+esc(str(p.range))+(p.rangeSource?' · '+ref(p.rangeSource,'2026.07 编辑器范围记录'):'')+'</div>':'')+(p.source||extra?'<div class="links">'+ref(p.source||b.sources[0]?.url,'参数出处')+'</div>':'')+'</article>';}
+function modelPeers(b,m){
+ const sameGroup=m.compareGroup?b.models.filter(item=>item!==m&&item.compareGroup===m.compareGroup):[];
+ if(sameGroup.length)return sameGroup.slice(0,5);
+ const stem=m.name.trim().split(/\s+/).slice(0,2).join(' ');
+ return b.models.filter(item=>item!==m&&item.group===m.group&&item.name.startsWith(stem)).slice(0,5);
+}
+function compareCards(b,m){
+ const peers=modelPeers(b,m);
+ if(!peers.length)return '';
+ return '<h3>同组型号对照</h3><div class="compare-grid">'+peers.map(peer=>'<a class="compare-card" href="'+itemPath(b,peer,'model')+'"><strong>'+esc(peer.name)+'</strong><p>'+esc(peer.difference||peer.tone||peer.prototype)+'</p></a>').join('')+'</div>';
+}
 function localSearch(label,options){return '<div class="filterline dsearch"><label class="search"><span aria-hidden="true"></span><input type="search" id="dq" aria-label="'+label+'" placeholder="'+label+'"></label>'+(options?.length?'<select id="dgroup" aria-label="详情分组">'+opt('','全部分组')+options.map(g=>opt(g,g)).join('')+'</select>':'')+'</div><div id="dresults" class="results" role="status"></div><div id="ditems"></div><div id="dmore"></div>';}
 function localParameters(b,query='',group=''){
  const words=terms(query);
@@ -199,7 +210,7 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
    if(!surface.length&&!related.length)html='<p class="sub">此型号沿用 '+esc(b.name)+' 的控制架构。下方可直接进入完整清单，逐项查看调节作用及适用条件。</p>';
    html+='<div class="inlineactions"><a class="pill" href="'+path(b,'params')+'">查看 '+esc(b.name)+' 的全部 '+b.params.length+' 项模块参数</a></div>'+modelSources;
   }else{
-   html='<h3>设备原型与设计</h3><p>'+esc(m.prototype)+'</p><h3>音色与演奏反应</h3><p>'+esc(m.tone)+'</p><h3>适用风格</h3><p>'+esc(str(m.styles))+'</p>'+(m.condition?'<p class="condition">'+esc(m.condition)+'</p>':'');
+   html='<h3>设备原型与设计</h3><p>'+esc(m.prototype)+'</p><h3>音色与演奏反应</h3><p>'+esc(m.tone)+'</p>'+(m.difference?'<h3>与同组型号的区别</h3><p class="difference">'+esc(m.difference)+'</p>':'')+'<h3>适用风格</h3><p>'+esc(str(m.styles))+'</p>'+(m.condition?'<p class="condition">'+esc(m.condition)+'</p>':'')+compareCards(b,m);
    html+='<div class="inlineactions"><a class="pill" href="'+modelURL+'/params">查阅型号参数</a><a class="pill" href="'+modelURL+'/works">查阅作品与出处</a></div>';
    if(surface.length||related.length)html+='<h3>面板控制选读</h3>'+panel(surface.slice(0,2))+(surface.length<2?related.slice(0,2-surface.length).map(p=>paramBox(b,p)).join(''):'');
    if(matched.length)html+='<h3>作品与设备记录</h3>'+workBox(matched[0],false);
@@ -213,7 +224,7 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
  }else if(tab==='works'){
   html=allWorks.map(w=>workBox(w,false)).join('')||'<p class="sub">现有资料未能把这个模块对应到具体作品。</p>';html+='<h3>模块资料来源</h3>'+links;
  }else{
-  html='<h3>信号与听感</h3><p class="summary">'+esc(b.intro)+'</p><div class="inlineactions">'+(b.models.length?'<a class="pill" href="'+path(b,'models')+'">浏览 '+b.models.length+' 个模型与模式</a>':'')+(b.params.length?'<a class="pill" href="'+path(b,'params')+'">查阅 '+b.params.length+' 项参数</a>':'')+'</div>';
+  html='<h3>信号与听感</h3><p class="summary">'+esc(b.intro)+'</p>'+(b.compareHint?'<aside class="comparison-note"><strong>比较重点</strong><p>'+esc(b.compareHint)+'</p></aside>':'')+'<div class="inlineactions">'+(b.models.length?'<a class="pill" href="'+path(b,'models')+'">浏览 '+b.models.length+' 个模型与模式</a>':'')+(b.params.length?'<a class="pill" href="'+path(b,'params')+'">查阅 '+b.params.length+' 项参数</a>':'')+'</div>';
   if(b.models.length){
    const groups=collectFamilies(b,modelAxis(b));
    if(groups.size>1){
