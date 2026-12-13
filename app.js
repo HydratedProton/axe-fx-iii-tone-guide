@@ -20,6 +20,8 @@ for(const b of blocks){
  if(descriptor){b.id=descriptor[0];b.code=descriptor[2];b.category=descriptor[3];b.icon=descriptor[4];}
  b.models??=[];b.params??=[];b.works??=[];b.sources??=[];b.code??=b.name;
 }
+window.attachNotes?.();
+window.attachGuides?.();
 const rangeSource='https://github.com/TheAndrewStaker/mcp-midi-control/blob/main/packages/fractal-midi/catalog/axe-fx-iii.json';
 for(const b of blocks){
  const labels=window.ATLAS_RANGES?.[b.id];if(!labels)continue;
@@ -85,7 +87,7 @@ const contains=(hay,words)=>words.every(w=>hay.includes(w));
 const workText=w=>norm([w.title,w.detail,w.scope,w.equipment,w.label,...w.targets.map(t=>t.b.name+' '+t.b.zh+' '+(t.m?.name||''))].join(' '));
 works.forEach(w=>w.search=workText(w));
 const nameText=b=>[b.name,b.zh,b.code,categories[b.category]].join(' ');
-const describe=m=>[m.name,m.prototype,m.tone,m.difference,str(m.styles),m.group,m.condition].join(' ');
+const describe=m=>[m.name,m.prototype,m.tone,m.difference,m.compareGroup,str(m.styles),m.group,m.condition].join(' ');
 const paramText=p=>[p.name,p.group,p.detail,p.condition,p.range].join(' ');
 modelRows.forEach(r=>{
  const families=[modelFamily(r.b,r.item,modelAxis(r.b))];
@@ -123,7 +125,7 @@ function rowHTML(r){
  const url=m?knobPath(b,m,item):itemPath(b,item,type);
  return '<a class="rowitem'+(model?' illustrated-row':'')+'" href="'+url+'">'+(model?modelThumbnail(b,item):'')+
   '<div class="rowcopy"><span class="meta">'+esc(m?b.name+' · '+m.name:b.name)+' · '+esc(item.group||b.zh)+'</span><strong>'+
-  esc(item.name)+'</strong><p>'+esc(model?item.prototype+' · '+item.tone+(item.difference?' · '+item.difference:''):item.detail)+'</p></div></a>';
+  esc(item.name)+'</strong><p>'+esc(model?item.prototype+' · '+(item.difference||item.tone):item.detail)+'</p></div></a>';
 }
 function moreBtn(id,rem,n,unit){return rem>0?'<button class="morebutton" id="'+id+'">再显示 '+Math.min(rem,n)+' '+unit+'</button>':'';}
 function renderList(){
@@ -163,17 +165,6 @@ function renderDetailHead(b,title,sub,active,model){
  el('dtabs').innerHTML='<div class="tabs" aria-label="模块内导航">'+Object.entries(tabs).map(([k,label])=>'<a class="'+(active===k?'active':'')+'" href="'+path(b,k)+'">'+label+(k==='models'?' '+b.models.length:k==='params'?' '+b.params.length:'')+'</a>').join('')+'</div>';
 }
 function paramBox(b,p,extra=false,m=null){return '<article class="paramrow"><a href="'+(m?knobPath(b,m,p):itemPath(b,p,'param'))+'"><strong>'+esc(p.name)+'</strong></a><p>'+esc(p.detail)+'</p>'+(p.condition?'<div class="condition">适用条件　'+esc(p.condition)+'</div>':'')+(p.range?'<div class="range">范围／选项　'+esc(str(p.range))+(p.rangeSource?' · '+ref(p.rangeSource,'2026.07 编辑器范围记录'):'')+'</div>':'')+(p.source||extra?'<div class="links">'+ref(p.source||b.sources[0]?.url,'参数出处')+'</div>':'')+'</article>';}
-function modelPeers(b,m){
- const sameGroup=m.compareGroup?b.models.filter(item=>item!==m&&item.compareGroup===m.compareGroup):[];
- if(sameGroup.length)return sameGroup.slice(0,5);
- const stem=m.name.trim().split(/\s+/).slice(0,2).join(' ');
- return b.models.filter(item=>item!==m&&item.group===m.group&&item.name.startsWith(stem)).slice(0,5);
-}
-function compareCards(b,m){
- const peers=modelPeers(b,m);
- if(!peers.length)return '';
- return '<h3>同组型号对照</h3><div class="compare-grid">'+peers.map(peer=>'<a class="compare-card" href="'+itemPath(b,peer,'model')+'"><strong>'+esc(peer.name)+'</strong><p>'+esc(peer.difference||peer.tone||peer.prototype)+'</p></a>').join('')+'</div>';
-}
 function localSearch(label,options){return '<div class="filterline dsearch"><label class="search"><span aria-hidden="true"></span><input type="search" id="dq" aria-label="'+label+'" placeholder="'+label+'"></label>'+(options?.length?'<select id="dgroup" aria-label="详情分组">'+opt('','全部分组')+options.map(g=>opt(g,g)).join('')+'</select>':'')+'</div><div id="dresults" class="results" role="status"></div><div id="ditems"></div><div id="dmore"></div>';}
 function localParameters(b,query='',group=''){
  const words=terms(query);
@@ -182,11 +173,12 @@ function localParameters(b,query='',group=''){
  el('ditems').innerHTML=hits.slice(0,localLimit).map(item=>{const g=item.group||'';
  const heading=g&&g!==last?'<h3>'+esc(g)+'</h3>':'';last=g;return heading+paramBox(b,item);}).join('')||'<p class="empty">没有匹配条目。</p>';el('dmore').innerHTML=moreBtn('localmore',hits.length-localLimit,25,'项');
 }
-function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='overview',axis='',family=''){
+function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='overview',axis='',family='',other=''){
  const dlg=el('detail');const changing=!dlg.open;
  if(changing){openFrom=document.activeElement;dlg.showModal();document.body.style.overflow='hidden';}
- const key=axis+'/'+family+'/'+b.id+'/'+tab+'/'+modelTab+'/'+(owner?.name||'')+'/'+(selected?.name||'')+'/'+(selected?.group||'');
+ const key=JSON.stringify([type,other])+'/'+axis+'/'+family+'/'+b.id+'/'+tab+'/'+modelTab+'/'+(owner?.name||'')+'/'+(selected?.name||'')+'/'+(selected?.group||'');
  if(key===detailKey&&!changing)return;detailKey=key;localLimit=25;
+ dlg.classList.toggle('ab-mode',modelTab==='compare');
  const caption=selected?b.name+' · '+(owner?.name||b.zh)+(selected.group?' / '+selected.group:''):b.zh;
  renderDetailHead(b,selected?.name||b.name,caption,tab,type==='model'?selected:owner);
  const allWorks=works.filter(w=>w.targets.some(t=>t.b===b));
@@ -199,24 +191,26 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
   const scoped=new Set(surface.map(p=>norm(p.name)));
   const related=fit.filter(p=>!scoped.has(norm(p.name)));
   const panel=surf=>surf.map(p=>paramBox(b,p,false,m)).join('');
-  const modelSources='<h3>资料来源</h3><div class="links">'+ref(m.source,'模型出处')+'</div>'+links;
+  const modelSources='<h3>资料来源</h3><div class="links">'+ref(m.source,'模型出处')+comparisonReference(m)+'</div>'+links;
   const nav=(key,label)=>'<a class="'+(modelTab===key?'active':'')+'" href="'+modelURL+(key==='overview'?'':'/'+key)+'">'+label+'</a>';
   const shelf=lastModelShelf?.b===b?lastModelShelf:{url:browserPath(true,b,modelAxis(b),modelFamily(b,m,modelAxis(b))),label:modelFamily(b,m,modelAxis(b))};
-  el('dtabs').innerHTML='<div class="tabs" aria-label="型号内导航"><a href="'+esc(shelf.url)+'">返回 '+esc(shelf.label)+'</a>'+nav('overview','型号概览')+nav('params','型号参数')+nav('works','作品与出处')+'<a href="'+path(b)+'">所属模块 · '+esc(b.name)+'</a></div>';
-  if(modelTab==='works'){
+  el('dtabs').innerHTML='<div class="tabs" aria-label="型号内导航"><a href="'+esc(shelf.url)+'">返回 '+esc(shelf.label)+'</a>'+nav('overview','型号概览')+(b.models.length>1?nav('compare','型号对比'):'')+nav('params','型号参数')+nav('works','作品与出处')+'<a href="'+path(b)+'">所属模块 · '+esc(b.name)+'</a></div>';
+  if(modelTab==='compare'){
+   html=comparePanel(b,m,other);
+  }else if(modelTab==='works'){
    html=(matched.length?matched.map(w=>workBox(w,false)).join(''):'<p class="sub">尚未找到足以关联此型号的作品资料。</p>')+'<div class="inlineactions"><a class="pill" href="'+path(b,'works')+'">查阅整个 '+esc(b.name)+' 模块的作品</a></div>'+modelSources;
   }else if(modelTab==='params'){
    html=(surface.length?'<h3>此型号已记录的面板控制</h3>'+panel(surface):'')+(related.length?'<h3>具有明确适用条件的参数</h3>'+related.map(p=>paramBox(b,p)).join(''):'');
    if(!surface.length&&!related.length)html='<p class="sub">此型号沿用 '+esc(b.name)+' 的控制架构。下方可直接进入完整清单，逐项查看调节作用及适用条件。</p>';
    html+='<div class="inlineactions"><a class="pill" href="'+path(b,'params')+'">查看 '+esc(b.name)+' 的全部 '+b.params.length+' 项模块参数</a></div>'+modelSources;
   }else{
-   html='<h3>设备原型与设计</h3><p>'+esc(m.prototype)+'</p><h3>音色与演奏反应</h3><p>'+esc(m.tone)+'</p>'+(m.difference?'<h3>与同组型号的区别</h3><p class="difference">'+esc(m.difference)+'</p>':'')+'<h3>适用风格</h3><p>'+esc(str(m.styles))+'</p>'+(m.condition?'<p class="condition">'+esc(m.condition)+'</p>':'')+compareCards(b,m);
+   html='<h3>设备原型与设计</h3><p>'+esc(m.prototype)+'</p><h3>音色与演奏反应</h3><p>'+esc(m.tone)+'</p>'+(m.difference?'<h3>听辨重点 · 选用建议</h3><p class="difference">'+esc(m.difference)+'</p>':'')+'<h3>适用风格</h3><p>'+esc(str(m.styles))+'</p>'+(m.condition?'<p class="condition">'+esc(m.condition)+'</p>':'')+compareCards(b,m);
    html+='<div class="inlineactions"><a class="pill" href="'+modelURL+'/params">查阅型号参数</a><a class="pill" href="'+modelURL+'/works">查阅作品与出处</a></div>';
    if(surface.length||related.length)html+='<h3>面板控制选读</h3>'+panel(surface.slice(0,2))+(surface.length<2?related.slice(0,2-surface.length).map(p=>paramBox(b,p)).join(''):'');
    if(matched.length)html+='<h3>作品与设备记录</h3>'+workBox(matched[0],false);
    html+=modelSources;
   }
- }else if((type==='param'||type==='knob')&&selected){html=paramBox(b,selected,true,owner)+(owner?'<div class="inlineactions"><a class="pill" href="'+itemPath(b,owner,'model')+'">查看 '+esc(owner.name)+' 的面板</a></div>':'')+'<div class="inlineactions"><a class="pill" href="'+path(b,'params')+'">查看同模块其他参数</a></div>'+links;
+ }else if((type==='param'||type==='knob')&&selected){const cue=controlNotes(b,selected);html=paramBox(b,selected,true,owner)+(cue?'<h3>关联控制与听辨方法</h3>'+cue:'')+(owner?'<div class="inlineactions"><a class="pill" href="'+itemPath(b,owner,'model')+'">查看 '+esc(owner.name)+' 的面板</a></div>':'')+'<div class="inlineactions"><a class="pill" href="'+path(b,'params')+'">查看同模块其他参数</a></div>'+links;
  }else if(tab==='models'||tab==='params'){
   const params=tab==='params',arr=params?b.params:b.models;
   html=arr.length?localSearch(params?'搜索参数名、听感或适用条件':'搜索本模块的模型、原型或风格',params?[...new Set(arr.map(x=>x.group).filter(Boolean))]:[]):'<p class="empty">'+(params?'这个模块没有独立的可调参数。':'这个模块使用固定处理架构，具体设置见「可调参数」。')+'</p>';
@@ -225,6 +219,12 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
   html=allWorks.map(w=>workBox(w,false)).join('')||'<p class="sub">现有资料未能把这个模块对应到具体作品。</p>';html+='<h3>模块资料来源</h3>'+links;
  }else{
   html='<h3>信号与听感</h3><p class="summary">'+esc(b.intro)+'</p>'+(b.compareHint?'<aside class="comparison-note"><strong>比较重点</strong><p>'+esc(b.compareHint)+'</p></aside>':'')+'<div class="inlineactions">'+(b.models.length?'<a class="pill" href="'+path(b,'models')+'">浏览 '+b.models.length+' 个模型与模式</a>':'')+(b.params.length?'<a class="pill" href="'+path(b,'params')+'">查阅 '+b.params.length+' 项参数</a>':'')+'</div>';
+  if(b.models.length>1){
+   const demo=({amp:'Brit 800 2203 High',drive:'T808 OD',cab:'4x12 Friedman GB',delay:'Mono Tape',reverb:'Plate: Large Plate',pitch:'Dual Detune',chorus:'Japan CE-1 Chorus',phaser:'Script 90'})[b.id];
+   const a=b.models.find(m=>m.name===demo)||b.models[0];
+   const c=modelPeers(b,a)[0]||b.models.find(m=>m!==a);
+   html+='<a class="ab-example" href="'+comparisonPath(b,a,c)+'"><span>试试型号对比</span><strong>'+esc(a.name)+' <em>与</em> '+esc(c.name)+'</strong><span aria-hidden="true">↗</span></a>';
+  }
   if(b.models.length){
    const groups=collectFamilies(b,modelAxis(b));
    if(groups.size>1){
@@ -232,10 +232,12 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
     html+='<h3>'+(b.id==='amp'?'按品牌浏览':'按类别浏览')+'</h3><div class="chips">'+popular.map(([name,items])=>'<a class="modeljump" href="'+browserPath(true,b,modelAxis(b),name)+'">'+esc(name)+' · '+items.length+'</a>').join('')+'<a class="modeljump" href="'+path(b,'models')+'">查看全部 '+groups.size+' 组</a></div>';
    }else html+='<h3>模型索引</h3><div class="chips">'+b.models.slice(0,8).map(m=>'<a class="modeljump" href="'+itemPath(b,m,'model')+'">'+esc(m.name)+'</a>').join('')+'</div>';
   }
+  const controls=controlNotes(b);if(controls)html+='<h3>关联控制与听辨方法</h3>'+controls;
   if(allWorks.length)html+='<h3>作品与演出</h3>'+workBox(allWorks[0],false);
   html+='<h3>资料来源</h3>'+links;
  }
  el('dbody').className='detailbody';el('dbody').innerHTML=html;
+ if(modelTab==='compare')bindComparison(b,selected);
  if(el('dq')){
   const q=el('dq'), browsing=tab==='models'&&!selected;
   if(browsing){
@@ -265,7 +267,14 @@ function route(initial=false){
  if(['block','model','param','knob'].includes(area)&&b){
   if(area==='knob'){const m=b.models.find(i=>i.name===detail),p=m?.params?.find(i=>i.name===g&&(!bits[4]||i.group===bits[4]));if(p)showDialog(b,'params',p,'knob',m);else showDialog(b,'params');}
   else if(area==='block'){showDialog(b,Object.hasOwn(tabs,detail)?detail:'overview',null,'',null,'overview',g,bits[4]);}
-  else{const it=(area==='model'?b.models:b.params).find(i=>i.name===detail&&(area!=='param'||g===undefined||(i.group||'')===g));showDialog(b,area==='model'?'models':'params',it,it?area:'',null,area==='model'&&['params','works'].includes(g)?g:'overview');}
+  else if(area==='model'&&g==='compare'&&b.models.length>1){
+   const a=b.models.find(m=>m.name===detail);
+   if(!a){showDialog(b,'models');return;}
+   const other=b.models.find(m=>m!==a&&m.name===bits[4])||comparisonGroups(b,a)[0].items[0];
+   if(other.name!==bits[4])history.replaceState(null,'',comparisonPath(b,a,other));
+   showDialog(b,'models',a,'model',null,'compare','','',other.name);
+  }
+  else{const it=(area==='model'?b.models:b.params).find(i=>i.name===detail&&(area!=='param'||g===undefined||(i.group||'')===g));showDialog(b,area==='model'?'models':'params',it,it?area:'',null,area==='model'&&it&&['params','works'].includes(g)?g:'overview');}
  }else{
   const wasOpen=el('detail').open;leaveDialog();const next=area==='guide'?'guide':area==='works'?'works':'catalog';setSection(next);returnHash=location.hash||'#catalog';
   if(area==='index'&&indexes[id]){
@@ -316,7 +325,8 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&
  const q=el('detail').open?el('dq'):section==='catalog'?el('q'):section==='works'?el('wq'):null;if(q){e.preventDefault();q.focus();}}
 });
 const box=(head,body)=>'<article class="guidebox"><h3>'+head+'</h3>'+body+'</article>';
-el('guidebody').innerHTML=box('版本与机型','<p>按 2026 年 11 月版 Blocks Guide 的 Axe-Fx III 栏编目，结合固件 33.02 累积发行说明。每个模块保留英文控制名称；听感和风格是中文试听建议。不同代际的硬件容量、Turbo 处理资源与部分控制的显示条件见各条目。</p><div class="links">'+ref(guidePdf,'Fractal 官方模块指南 · 114 页')+ref(firmware,'33.02 固件包 · 内含 Release Notes.pdf')+ref('https://www.fractalaudio.com/axe-fx-iii-downloads/','Fractal 官方下载中心')+'</div>')+
+el('guidebody').innerHTML=box('版本与机型','<p>本版按 2026 年 11 月版 Blocks Guide 的 Axe-Fx III 栏编目，以固件 33.02 累积发行说明为资料基准。每个模块保留英文控制名称；听感和风格是中文试听建议。不同代际的硬件容量、Turbo 处理资源与部分控制的显示条件见各条目。</p><div class="links">'+ref(guidePdf,'Fractal 官方模块指南 · 114 页')+ref(firmware,'33.02 固件包 · 内含 Release Notes.pdf')+ref('https://www.fractalaudio.com/axe-fx-iii-downloads/','Fractal 官方下载中心')+'</div>')+
+box('对比两个型号','<p>打开型号页，选「型号对比」。先看同系列，再按品牌或类别选择另一个型号。点「复制链接」可以把这组对照发给朋友。听辨建议供你在设备上试弹，面板标签按已收录的资料比较。历史机型附录仅用于追溯原型和开关名称，当前功能以 Axe-Fx III 指南与固件说明为准。</p>')+
 box('怎样读图标','<p>「原型外观」依据具体设备的实物资料绘制。「系列外观」采用同系列的代表机型，型号详情会列出参考对象。「同类器材示例」用实物解释同类设计。同一台设备的多个通道可以共用外观图。「配置示意」展示扬声器或信号链配置，「功能示意」展示滤波曲线、响应或处理方式。模块目录里的「例」标出图中所用的型号。</p>')+
 box('怎样从旋钮找到模型','<p>「模块」展示信号处理大类，「模型与模式」可按具体音箱、单块或算法查找，「参数」直接检索英文旋钮与中文听感。模型页可进入所属模块的参数清单；先选编辑页分组，再对照适用条件。参数行保留声部、频带、抽头或通道编号。站内数字按收录条目计数。</p>')+
 box('型号面板与实测标签','<p>音箱、效果器的型号页将有证据对应到该型号的控件单列。模型之间会共用部分旋钮，同一项设置在部分单块上也有独特的丝印名。站内目前有 '+paramRows.length+' 条模块参数说明和 '+modelKnobs.length+' 条按型号关联的面板控件记录；后者包含同一控制在多款模型上的重复出现。Axe-Edit 标签参考 Big Saurus 的固件 32.02 实机映射。较新的控制按 Fractal 33.02 说明补充。</p><div class="links">'+ref(labelSource,'Big Saurus · 面板名称的实机映射')+ref('https://creativecommons.org/licenses/by/4.0/','映射许可 · CC BY 4.0')+'</div>')+

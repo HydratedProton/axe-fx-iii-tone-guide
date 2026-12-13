@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const compiledVersion = '0730dd38bbae049ebcd8225a';
+  const compiledVersion = '4df05994ebd359b54f4e3800';
 
   // Packaging hook: node dist/site-update.js --stamp
   // Hash the files users receive. Normalizing this stamp keeps repeat builds stable.
@@ -23,15 +23,23 @@
       });
     }
 
+    // Keep the public entry URL stable, but never mix CSS/data/scripts from
+    // different deployments. Exclude the generated query from the hash.
+    const indexFile = path.join(root,'index.html');
+    const html = fs.readFileSync(indexFile,'utf8');
+    const assets = /((?:src|href)="[\w./-]+\.(?:js|css))(?:\?v=[a-f0-9]+)?"/g;
+    const cleanHtml = html.replace(assets,'$1"');
     const bundle = crypto.createHash('sha256');
     for (const file of filesIn(root).sort()) {
       const relative = path.relative(root, file).split(path.sep).join('/');
       if (relative === 'site-version.json') continue;
-      const content = file === __filename ? script.replace(marker, placeholder) : fs.readFileSync(file);
+      const content = file === __filename ? script.replace(marker, placeholder) : file === indexFile ? cleanHtml : fs.readFileSync(file);
       const digest = crypto.createHash('sha256').update(content).digest('hex');
       bundle.update(relative + '\0' + digest + '\0');
     }
     const version = bundle.digest('hex').slice(0, 24);
+    const versionedHtml = cleanHtml.replace(assets, '$1?v=' + version + '"');
+    if (html !== versionedHtml) fs.writeFileSync(indexFile, versionedHtml);
     const manifestFile = path.join(root, 'site-version.json');
     const manifest = JSON.stringify({version}) + '\n';
     if (!marker.test(script)) throw new Error('Build marker missing in site-update.js');
