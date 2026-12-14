@@ -4,10 +4,17 @@
       <path d="M13 12V64H109" stroke-width="1.4" opacity="0.8"/>
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
-      <path d="M17 39H107V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 39H107V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 39H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="17" cy="39" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="107" cy="39" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 39H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 39H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 39H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="17" cy="39" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:17px 39px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
+      <circle cx="107" cy="39" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-tail,0));transform-origin:107px 39px;transform:scale(calc(1 + 0.5 * var(--atlas-tail,0)))"/>
     </g>
   </symbol>
   <symbol id="allpass" viewBox="0 0 120 78">
@@ -15,9 +22,19 @@
       <path d="M13 12V64H109" stroke-width="1.4" opacity="0.8"/>
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
-      <path d="M17 33H107V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 33H107V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 53C47 53 49 52 61 36S76 18 107 18" stroke-width="1.8" opacity="0.88" stroke-dasharray="4 4"/>
       <path d="M17 33H107" stroke="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 33H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 33H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 33H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 53C47 53 49 52 61 36S76 18 107 18" pathLength="100" stroke-width="6.8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 53C47 53 49 52 61 36S76 18 107 18" pathLength="100" stroke-width="4.8" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 53C47 53 49 52 61 36S76 18 107 18" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="highpass" viewBox="0 0 120 78">
@@ -26,9 +43,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 40H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 60C28 59 33 42 42 33S56 26 68 26H107V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 60C28 59 33 42 42 33S56 26 68 26H107V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 60C28 59 33 42 42 33S56 26 68 26H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="42" cy="33" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 60C28 59 33 42 42 33S56 26 68 26H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 60C28 59 33 42 42 33S56 26 68 26H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 60C28 59 33 42 42 33S56 26 68 26H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="42" cy="33" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:42px 33px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
     </g>
   </symbol>
   <symbol id="lowpass" viewBox="0 0 120 78">
@@ -37,9 +60,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 40H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 26H56C68 26 73 24 82 33S96 59 107 60V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 26H56C68 26 73 24 82 33S96 59 107 60V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 26H56C68 26 73 24 82 33S96 59 107 60" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="82" cy="33" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 26H56C68 26 73 24 82 33S96 59 107 60" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 26H56C68 26 73 24 82 33S96 59 107 60" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 26H56C68 26 73 24 82 33S96 59 107 60" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="82" cy="33" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-tail,0));transform-origin:82px 33px;transform:scale(calc(1 + 0.5 * var(--atlas-tail,0)))"/>
     </g>
   </symbol>
   <symbol id="bandpass" viewBox="0 0 120 78">
@@ -48,9 +77,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 40H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 59C33 59 38 56 45 37S55 17 62 17S72 18 79 37S91 59 107 59V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 59C33 59 38 56 45 37S55 17 62 17S72 18 79 37S91 59 107 59V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 59C33 59 38 56 45 37S55 17 62 17S72 18 79 37S91 59 107 59" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="62" cy="17" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 59C33 59 38 56 45 37S55 17 62 17S72 18 79 37S91 59 107 59" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 59C33 59 38 56 45 37S55 17 62 17S72 18 79 37S91 59 107 59" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 59C33 59 38 56 45 37S55 17 62 17S72 18 79 37S91 59 107 59" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="62" cy="17" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:62px 17px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="highshelf" viewBox="0 0 120 78">
@@ -59,9 +94,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 44H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 44H42C62 44 62 20 82 20H107V44H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 44H42C62 44 62 20 82 20H107V44H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 44H42C62 44 62 20 82 20H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="62" cy="32" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 44H42C62 44 62 20 82 20H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 44H42C62 44 62 20 82 20H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 44H42C62 44 62 20 82 20H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="62" cy="32" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:62px 32px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="lowshelf" viewBox="0 0 120 78">
@@ -70,9 +111,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 44H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 20H42C62 20 62 44 82 44H107V44H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 20H42C62 20 62 44 82 44H107V44H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 20H42C62 20 62 44 82 44H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="62" cy="32" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 20H42C62 20 62 44 82 44H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 20H42C62 20 62 44 82 44H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 20H42C62 20 62 44 82 44H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="62" cy="32" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:62px 32px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="highshelf2" viewBox="0 0 120 78">
@@ -81,9 +128,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 42H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 42H36C43 42 46 50 52 50C64 50 61 19 82 19H107V42H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 42H36C43 42 46 50 52 50C64 50 61 19 82 19H107V42H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 42H36C43 42 46 50 52 50C64 50 61 19 82 19H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="52" cy="50" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 42H36C43 42 46 50 52 50C64 50 61 19 82 19H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 42H36C43 42 46 50 52 50C64 50 61 19 82 19H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 42H36C43 42 46 50 52 50C64 50 61 19 82 19H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="52" cy="50" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:52px 50px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="lowshelf2" viewBox="0 0 120 78">
@@ -92,9 +145,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 42H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 19H42C63 19 60 50 72 50C78 50 81 42 88 42H107V42H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 19H42C63 19 60 50 72 50C78 50 81 42 88 42H107V42H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 19H42C63 19 60 50 72 50C78 50 81 42 88 42H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="72" cy="50" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 19H42C63 19 60 50 72 50C78 50 81 42 88 42H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 19H42C63 19 60 50 72 50C78 50 81 42 88 42H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 19H42C63 19 60 50 72 50C78 50 81 42 88 42H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="72" cy="50" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:72px 50px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="peak" viewBox="0 0 120 78">
@@ -103,9 +162,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 46H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 46C45 46 46 45 53 29C60 12 64 12 71 29C78 45 79 46 107 46V46H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 46C45 46 46 45 53 29C60 12 64 12 71 29C78 45 79 46 107 46V46H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 46C45 46 46 45 53 29C60 12 64 12 71 29C78 45 79 46 107 46" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="62" cy="16.25" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 46C45 46 46 45 53 29C60 12 64 12 71 29C78 45 79 46 107 46" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 46C45 46 46 45 53 29C60 12 64 12 71 29C78 45 79 46 107 46" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 46C45 46 46 45 53 29C60 12 64 12 71 29C78 45 79 46 107 46" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="62" cy="16.25" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:62px 16.25px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="peak2" viewBox="0 0 120 78">
@@ -114,9 +179,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 46H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 46C41 46 43 20 62 20S83 46 107 46V46H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 46C41 46 43 20 62 20S83 46 107 46V46H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 46C41 46 43 20 62 20S83 46 107 46" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="62" cy="20" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 46C41 46 43 20 62 20S83 46 107 46" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 46C41 46 43 20 62 20S83 46 107 46" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 46C41 46 43 20 62 20S83 46 107 46" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="62" cy="20" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:62px 20px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="notch" viewBox="0 0 120 78">
@@ -125,9 +196,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 24H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 24H40C58 24 54 58 62 58S66 24 84 24H107V24H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 24H40C58 24 54 58 62 58S66 24 84 24H107V24H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 24H40C58 24 54 58 62 58S66 24 84 24H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="62" cy="58" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 24H40C58 24 54 58 62 58S66 24 84 24H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 24H40C58 24 54 58 62 58S66 24 84 24H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 24H40C58 24 54 58 62 58S66 24 84 24H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="62" cy="58" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:62px 58px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="tilt" viewBox="0 0 120 78">
@@ -136,9 +213,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 38H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 57C46 57 78 19 107 19V38H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 57C46 57 78 19 107 19V38H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 57C46 57 78 19 107 19" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="62" cy="38" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 57C46 57 78 19 107 19" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 57C46 57 78 19 107 19" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 57C46 57 78 19 107 19" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="62" cy="38" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:62px 38px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="combback" viewBox="0 0 120 78">
@@ -147,8 +230,13 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 40H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 54c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37h2V54H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 54c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37h2V54H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 54c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37h2" stroke="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 54c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37h2" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 54c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37h2" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 54c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37c8 0 7-37 11-37s3 37 11 37h2" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="combforward" viewBox="0 0 120 78">
@@ -157,8 +245,13 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 40H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 21c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37h2V21H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 21c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37h2V21H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 21c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37h2" stroke="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 21c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37h2" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 21c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37h2" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 21c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37c8 0 7 37 11 37s3-37 11-37h2" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="blocking" viewBox="0 0 120 78">
@@ -167,10 +260,17 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 40H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 59L42 24H82L107 59V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 59L42 24H82L107 59V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 59L42 24H82L107 59" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="42" cy="24" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="82" cy="24" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 59L42 24H82L107 59" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 59L42 24H82L107 59" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 59L42 24H82L107 59" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="42" cy="24" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:42px 24px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
+      <circle cx="82" cy="24" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-tail,0));transform-origin:82px 24px;transform:scale(calc(1 + 0.5 * var(--atlas-tail,0)))"/>
     </g>
   </symbol>
   <symbol id="ladder" viewBox="0 0 120 78">
@@ -179,9 +279,15 @@
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
       <path d="M16 40H107" stroke-width="1.4" opacity="0.36" stroke-dasharray="3 4"/>
-      <path d="M17 33H48C60 33 61 16 69 16S75 43 107 59V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 33H48C60 33 61 16 69 16S75 43 107 59V60H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 33H48C60 33 61 16 69 16S75 43 107 59" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="69" cy="16" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 33H48C60 33 61 16 69 16S75 43 107 59" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 33H48C60 33 61 16 69 16S75 43 107 59" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 33H48C60 33 61 16 69 16S75 43 107 59" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="69" cy="16" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:69px 16px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="sweep" viewBox="0 0 120 78">
@@ -189,10 +295,22 @@
       <path d="M13 12V64H109" stroke-width="1.4" opacity="0.8"/>
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
-      <path d="M17 52C32 52 32 23 44 23S55 52 71 52H107V52H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
-      <path d="M47 52C65 52 65 23 77 23S89 52 107 52" stroke-width="1.8" opacity="0.86" stroke-dasharray="4 4"/><path d="M53 19H68l-4-4M68 19l-4 4" stroke-width="1.5"/>
+      <path d="M17 52C32 52 32 23 44 23S55 52 71 52H107V52H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
+      <path d="M47 52C65 52 65 23 77 23S89 52 107 52" stroke-width="1.8" opacity="0.86" stroke-dasharray="4 4"/>
+      <path d="M53 19H68l-4-4M68 19l-4 4" stroke-width="1.5" style="transform:translateX(calc(7px * var(--atlas-late,0)))"/>
       <path d="M17 52C32 52 32 23 44 23S55 52 71 52H107" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="44" cy="23" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 52C32 52 32 23 44 23S55 52 71 52H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 52C32 52 32 23 44 23S55 52 71 52H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 52C32 52 32 23 44 23S55 52 71 52H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="44" cy="23" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:44px 23px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M47 52C65 52 65 23 77 23S89 52 107 52" pathLength="100" stroke-width="6.5" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M47 52C65 52 65 23 77 23S89 52 107 52" pathLength="100" stroke-width="4.5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M47 52C65 52 65 23 77 23S89 52 107 52" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="envelope" viewBox="0 0 120 78">
@@ -200,101 +318,244 @@
       <path d="M13 12V64H109" stroke-width="1.4" opacity="0.8"/>
       <path d="M10 16h3M10 28h3M9 40h4M10 52h3M25 64v2M37 64v3M49 64v2M61 64v3M73 64v2M85 64v3M97 64v2" stroke-width="1.4" opacity="0.56"/>
       <path d="M37 14V60M61 14V60M85 14V60" stroke-width="1.2" opacity="0.16" stroke-dasharray="2 4"/>
-      <path d="M17 56L27 17C37 17 36 56 58 56L66 23C78 23 76 56 107 56V56H17Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M17 56L27 17C37 17 36 56 58 56L66 23C78 23 76 56 107 56V56H17Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.15 * var(--atlas-late,0))"/>
       <path d="M17 56L27 17C37 17 36 56 58 56L66 23C78 23 76 56 107 56" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="27" cy="17" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="66" cy="23" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M17 56L27 17C37 17 36 56 58 56L66 23C78 23 76 56 107 56" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M17 56L27 17C37 17 36 56 58 56L66 23C78 23 76 56 107 56" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M17 56L27 17C37 17 36 56 58 56L66 23C78 23 76 56 107 56" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <circle cx="27" cy="17" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:27px 17px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
+      <circle cx="66" cy="23" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-late,0));transform-origin:66px 23px;transform:scale(calc(1 + 0.5 * var(--atlas-late,0)))"/>
     </g>
   </symbol>
   <symbol id="sliders-3" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="11" width="100" height="56" rx="5"/>
       <path d="M14 23h2M14 31h2M14 39h2M14 47h2M14 55h2M106 23h-2M106 31h-2M106 39h-2M106 47h-2M106 55h-2" stroke-width="1.4" opacity="0.62"/>
-      <path d="M31 18V28M31 36V60M60 18V38M60 46V60M89 18V43M89 51V60" stroke-width="1.5" opacity="0.85"/>
+      <path d="M31 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="50" style="stroke-dashoffset:calc(50 - 13 * var(--atlas-pulse,0))"/>
+      <path d="M60 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="40" style="stroke-dashoffset:calc(40 - -14 * var(--atlas-late,0))"/>
+      <path d="M89 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="35" style="stroke-dashoffset:calc(35 - -12 * var(--atlas-tail,0))"/>
       <path d="M30 39h2M59 39h2M88 39h2" stroke-width="1.4" opacity="0.52"/>
-      <rect x="25" y="29" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="54" y="39" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="83" y="44" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M26.5 32h9M55.5 42h9M84.5 47h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      <g style="transform:translateY(calc(13px * var(--atlas-pulse,0)))">
+        <rect x="25" y="29" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M26.5 32h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-14px * var(--atlas-late,0)))">
+        <rect x="54" y="39" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M55.5 42h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-12px * var(--atlas-tail,0)))">
+        <rect x="83" y="44" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M84.5 47h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
     </g>
   </symbol>
   <symbol id="sliders-4" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="11" width="100" height="56" rx="5"/>
       <path d="M14 23h2M14 31h2M14 39h2M14 47h2M14 55h2M106 23h-2M106 31h-2M106 39h-2M106 47h-2M106 55h-2" stroke-width="1.4" opacity="0.62"/>
-      <path d="M25.5 18V28M25.5 36V60M48.5 18V38M48.5 46V60M71.5 18V43M71.5 51V60M94.5 18V47M94.5 55V60" stroke-width="1.5" opacity="0.85"/>
+      <path d="M25.5 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="50" style="stroke-dashoffset:calc(50 - 13 * var(--atlas-pulse,0))"/>
+      <path d="M48.5 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="40" style="stroke-dashoffset:calc(40 - -14 * var(--atlas-late,0))"/>
+      <path d="M71.5 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="35" style="stroke-dashoffset:calc(35 - -12 * var(--atlas-late,0))"/>
+      <path d="M94.5 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="31" style="stroke-dashoffset:calc(31 - -18 * var(--atlas-tail,0))"/>
       <path d="M24.5 39h2M47.5 39h2M70.5 39h2M93.5 39h2" stroke-width="1.4" opacity="0.52"/>
-      <rect x="19.5" y="29" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="42.5" y="39" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="65.5" y="44" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="88.5" y="48" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M21 32h9M44 42h9M67 47h9M90 51h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      <g style="transform:translateY(calc(13px * var(--atlas-pulse,0)))">
+        <rect x="19.5" y="29" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M21 32h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-14px * var(--atlas-late,0)))">
+        <rect x="42.5" y="39" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M44 42h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-12px * var(--atlas-late,0)))">
+        <rect x="65.5" y="44" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M67 47h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-18px * var(--atlas-tail,0)))">
+        <rect x="88.5" y="48" width="12" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M90 51h9" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
     </g>
   </symbol>
   <symbol id="sliders-5" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="11" width="100" height="56" rx="5"/>
       <path d="M14 23h2M14 31h2M14 39h2M14 47h2M14 55h2M106 23h-2M106 31h-2M106 39h-2M106 47h-2M106 55h-2" stroke-width="1.4" opacity="0.62"/>
-      <path d="M25.5 18V28M25.5 36V60M42.8 18V38M42.8 46V60M60 18V43M60 51V60M77.2 18V47M77.2 55V60M94.5 18V39M94.5 47V60" stroke-width="1.5" opacity="0.85"/>
+      <path d="M25.5 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="50" style="stroke-dashoffset:calc(50 - 13 * var(--atlas-pulse,0))"/>
+      <path d="M42.8 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="40" style="stroke-dashoffset:calc(40 - -14 * var(--atlas-pulse,0))"/>
+      <path d="M60 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="35" style="stroke-dashoffset:calc(35 - -12 * var(--atlas-late,0))"/>
+      <path d="M77.2 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="31" style="stroke-dashoffset:calc(31 - -18 * var(--atlas-tail,0))"/>
+      <path d="M94.5 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="39" style="stroke-dashoffset:calc(39 - 10 * var(--atlas-tail,0))"/>
       <path d="M24.5 39h2M41.8 39h2M59 39h2M76.2 39h2M93.5 39h2" stroke-width="1.4" opacity="0.52"/>
-      <rect x="19.7" y="29" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="37" y="39" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="54.2" y="44" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="71.4" y="48" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="88.7" y="40" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M21.2 32h8.6M38.5 42h8.6M55.7 47h8.6M72.9 51h8.6M90.2 43h8.6" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      <g style="transform:translateY(calc(13px * var(--atlas-pulse,0)))">
+        <rect x="19.7" y="29" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M21.2 32h8.6" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-14px * var(--atlas-pulse,0)))">
+        <rect x="37" y="39" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M38.5 42h8.6" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-12px * var(--atlas-late,0)))">
+        <rect x="54.2" y="44" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M55.7 47h8.6" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-18px * var(--atlas-tail,0)))">
+        <rect x="71.4" y="48" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M72.9 51h8.6" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(10px * var(--atlas-tail,0)))">
+        <rect x="88.7" y="40" width="11.6" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M90.2 43h8.6" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
     </g>
   </symbol>
   <symbol id="sliders-7" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="11" width="100" height="56" rx="5"/>
       <path d="M14 23h2M14 31h2M14 39h2M14 47h2M14 55h2M106 23h-2M106 31h-2M106 39h-2M106 47h-2M106 55h-2" stroke-width="1.4" opacity="0.62"/>
-      <path d="M22 18V28M22 36V60M34.7 18V38M34.7 46V60M47.3 18V43M47.3 51V60M60 18V47M60 55V60M72.7 18V39M72.7 47V60M85.3 18V33M85.3 41V60M98 18V23M98 31V60" stroke-width="1.5" opacity="0.85"/>
+      <path d="M22 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="50" style="stroke-dashoffset:calc(50 - 13 * var(--atlas-pulse,0))"/>
+      <path d="M34.7 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="40" style="stroke-dashoffset:calc(40 - -14 * var(--atlas-pulse,0))"/>
+      <path d="M47.3 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="35" style="stroke-dashoffset:calc(35 - -12 * var(--atlas-late,0))"/>
+      <path d="M60 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="31" style="stroke-dashoffset:calc(31 - -18 * var(--atlas-late,0))"/>
+      <path d="M72.7 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="39" style="stroke-dashoffset:calc(39 - 10 * var(--atlas-late,0))"/>
+      <path d="M85.3 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="45" style="stroke-dashoffset:calc(45 - 14 * var(--atlas-tail,0))"/>
+      <path d="M98 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="55" style="stroke-dashoffset:calc(55 - 16 * var(--atlas-tail,0))"/>
       <path d="M21 39h2M33.7 39h2M46.3 39h2M59 39h2M71.7 39h2M84.3 39h2M97 39h2" stroke-width="1.4" opacity="0.52"/>
-      <rect x="17.8571" y="29" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="30.5571" y="39" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="43.1571" y="44" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="55.8571" y="48" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="68.5571" y="40" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="81.1571" y="34" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="93.8571" y="24" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M19.3571 32h5.28571M32.0571 42h5.28571M44.6571 47h5.28571M57.3571 51h5.28571M70.0571 43h5.28571M82.6571 37h5.28571M95.3571 27h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      <g style="transform:translateY(calc(13px * var(--atlas-pulse,0)))">
+        <rect x="17.8571" y="29" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M19.3571 32h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-14px * var(--atlas-pulse,0)))">
+        <rect x="30.5571" y="39" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M32.0571 42h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-12px * var(--atlas-late,0)))">
+        <rect x="43.1571" y="44" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M44.6571 47h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-18px * var(--atlas-late,0)))">
+        <rect x="55.8571" y="48" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M57.3571 51h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(10px * var(--atlas-late,0)))">
+        <rect x="68.5571" y="40" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M70.0571 43h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(14px * var(--atlas-tail,0)))">
+        <rect x="81.1571" y="34" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M82.6571 37h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(16px * var(--atlas-tail,0)))">
+        <rect x="93.8571" y="24" width="8.28571" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M95.3571 27h5.28571" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
     </g>
   </symbol>
   <symbol id="sliders-8" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="11" width="100" height="56" rx="5"/>
       <path d="M14 23h2M14 31h2M14 39h2M14 47h2M14 55h2M106 23h-2M106 31h-2M106 39h-2M106 47h-2M106 55h-2" stroke-width="1.4" opacity="0.62"/>
-      <path d="M22 18V28M22 36V60M32.9 18V38M32.9 46V60M43.7 18V43M43.7 51V60M54.6 18V47M54.6 55V60M65.4 18V39M65.4 47V60M76.3 18V33M76.3 41V60M87.1 18V23M87.1 31V60M98 18V26M98 34V60" stroke-width="1.5" opacity="0.85"/>
+      <path d="M22 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="50" style="stroke-dashoffset:calc(50 - 13 * var(--atlas-pulse,0))"/>
+      <path d="M32.9 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="40" style="stroke-dashoffset:calc(40 - -14 * var(--atlas-pulse,0))"/>
+      <path d="M43.7 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="35" style="stroke-dashoffset:calc(35 - -12 * var(--atlas-late,0))"/>
+      <path d="M54.6 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="31" style="stroke-dashoffset:calc(31 - -18 * var(--atlas-late,0))"/>
+      <path d="M65.4 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="39" style="stroke-dashoffset:calc(39 - 10 * var(--atlas-late,0))"/>
+      <path d="M76.3 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="45" style="stroke-dashoffset:calc(45 - 14 * var(--atlas-late,0))"/>
+      <path d="M87.1 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="55" style="stroke-dashoffset:calc(55 - 16 * var(--atlas-tail,0))"/>
+      <path d="M98 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="52" style="stroke-dashoffset:calc(52 - -7 * var(--atlas-tail,0))"/>
       <path d="M21 39h2M31.9 39h2M42.7 39h2M53.6 39h2M64.4 39h2M75.3 39h2M86.1 39h2M97 39h2" stroke-width="1.4" opacity="0.52"/>
-      <rect x="18.375" y="29" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="29.275" y="39" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="40.075" y="44" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="50.975" y="48" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="61.775" y="40" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="72.675" y="34" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="83.475" y="24" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="94.375" y="27" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M19.875 32h4.25M30.775 42h4.25M41.575 47h4.25M52.475 51h4.25M63.275 43h4.25M74.175 37h4.25M84.975 27h4.25M95.875 30h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      <g style="transform:translateY(calc(13px * var(--atlas-pulse,0)))">
+        <rect x="18.375" y="29" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M19.875 32h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-14px * var(--atlas-pulse,0)))">
+        <rect x="29.275" y="39" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M30.775 42h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-12px * var(--atlas-late,0)))">
+        <rect x="40.075" y="44" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M41.575 47h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-18px * var(--atlas-late,0)))">
+        <rect x="50.975" y="48" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M52.475 51h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(10px * var(--atlas-late,0)))">
+        <rect x="61.775" y="40" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M63.275 43h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(14px * var(--atlas-late,0)))">
+        <rect x="72.675" y="34" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M74.175 37h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(16px * var(--atlas-tail,0)))">
+        <rect x="83.475" y="24" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M84.975 27h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-7px * var(--atlas-tail,0)))">
+        <rect x="94.375" y="27" width="7.25" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M95.875 30h4.25" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
     </g>
   </symbol>
   <symbol id="sliders-10" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="11" width="100" height="56" rx="5"/>
       <path d="M14 23h2M14 31h2M14 39h2M14 47h2M14 55h2M106 23h-2M106 31h-2M106 39h-2M106 47h-2M106 55h-2" stroke-width="1.4" opacity="0.62"/>
-      <path d="M22 18V28M22 36V60M30.4 18V38M30.4 46V60M38.9 18V43M38.9 51V60M47.3 18V47M47.3 55V60M55.8 18V39M55.8 47V60M64.2 18V33M64.2 41V60M72.7 18V23M72.7 31V60M81.1 18V26M81.1 34V60M89.6 18V33M89.6 41V60M98 18V40M98 48V60" stroke-width="1.5" opacity="0.85"/>
+      <path d="M22 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="50" style="stroke-dashoffset:calc(50 - 13 * var(--atlas-pulse,0))"/>
+      <path d="M30.4 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="40" style="stroke-dashoffset:calc(40 - -14 * var(--atlas-pulse,0))"/>
+      <path d="M38.9 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="35" style="stroke-dashoffset:calc(35 - -12 * var(--atlas-pulse,0))"/>
+      <path d="M47.3 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="31" style="stroke-dashoffset:calc(31 - -18 * var(--atlas-late,0))"/>
+      <path d="M55.8 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="39" style="stroke-dashoffset:calc(39 - 10 * var(--atlas-late,0))"/>
+      <path d="M64.2 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="45" style="stroke-dashoffset:calc(45 - 14 * var(--atlas-late,0))"/>
+      <path d="M72.7 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="55" style="stroke-dashoffset:calc(55 - 16 * var(--atlas-late,0))"/>
+      <path d="M81.1 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="52" style="stroke-dashoffset:calc(52 - -7 * var(--atlas-tail,0))"/>
+      <path d="M89.6 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="45" style="stroke-dashoffset:calc(45 - -13 * var(--atlas-tail,0))"/>
+      <path d="M98 18V60" stroke-width="1.5" opacity="0.85" stroke-dasharray="60 8" stroke-dashoffset="38" style="stroke-dashoffset:calc(38 - 11 * var(--atlas-tail,0))"/>
       <path d="M21 39h2M29.4 39h2M37.9 39h2M46.3 39h2M54.8 39h2M63.2 39h2M71.7 39h2M80.1 39h2M88.6 39h2M97 39h2" stroke-width="1.4" opacity="0.52"/>
-      <rect x="19.1" y="29" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="27.5" y="39" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="36" y="44" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="44.4" y="48" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="52.9" y="40" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="61.3" y="34" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="69.8" y="24" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="78.2" y="27" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="86.7" y="34" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="95.1" y="41" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M20.6 32h2.8M29 42h2.8M37.5 47h2.8M45.9 51h2.8M54.4 43h2.8M62.8 37h2.8M71.3 27h2.8M79.7 30h2.8M88.2 37h2.8M96.6 44h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      <g style="transform:translateY(calc(13px * var(--atlas-pulse,0)))">
+        <rect x="19.1" y="29" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M20.6 32h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-14px * var(--atlas-pulse,0)))">
+        <rect x="27.5" y="39" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M29 42h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-12px * var(--atlas-pulse,0)))">
+        <rect x="36" y="44" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-pulse,0))"/>
+        <path d="M37.5 47h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-18px * var(--atlas-late,0)))">
+        <rect x="44.4" y="48" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M45.9 51h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(10px * var(--atlas-late,0)))">
+        <rect x="52.9" y="40" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M54.4 43h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(14px * var(--atlas-late,0)))">
+        <rect x="61.3" y="34" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M62.8 37h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(16px * var(--atlas-late,0)))">
+        <rect x="69.8" y="24" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-late,0))"/>
+        <path d="M71.3 27h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-7px * var(--atlas-tail,0)))">
+        <rect x="78.2" y="27" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M79.7 30h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(-13px * var(--atlas-tail,0)))">
+        <rect x="86.7" y="34" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M88.2 37h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
+      <g style="transform:translateY(calc(11px * var(--atlas-tail,0)))">
+        <rect x="95.1" y="41" width="5.8" height="6" rx="1.3" stroke-width="1.5" fill="currentColor" fill-opacity=".08" stroke="var(--accent-ink,currentColor)" style="fill-opacity:calc(.08 + 0.26 * var(--atlas-tail,0))"/>
+        <path d="M96.6 44h2.8" stroke-width="1.3" stroke="var(--accent-ink,currentColor)"/>
+      </g>
     </g>
   </symbol>
   <symbol id="ge7" viewBox="0 0 120 78">
@@ -303,45 +564,67 @@
       <rect x="40" y="9" width="40" height="21" rx="1.5" stroke-width="1.4" fill="currentColor" fill-opacity=".08"/>
       <path d="M37 34h-3v6h3M83 34h3v6h-3M38 43H82M45 37H54M66 37H75" stroke-width="1.6"/>
       <path d="M43 13V26M47.5 13V26M52 13V26M56.5 13V26M61 13V26M65.5 13V26M70 13V26M77 13V26" stroke-width="1.2" opacity="0.7"/>
-      <path d="M42 16h2M46.5 19h2M51 23h2M55.5 20h2M60 17h2M64.5 15h2M69 19h2M76 18h2" stroke="var(--accent-ink,currentColor)"/>
+      <path d="M42 16h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(6px * var(--atlas-pulse,0)))"/>
+      <path d="M46.5 19h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(-4px * var(--atlas-pulse,0)))"/>
+      <path d="M51 23h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(-7px * var(--atlas-pulse,0)))"/>
+      <path d="M55.5 20h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(4px * var(--atlas-late,0)))"/>
+      <path d="M60 17h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(6px * var(--atlas-late,0)))"/>
+      <path d="M64.5 15h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(4px * var(--atlas-late,0)))"/>
+      <path d="M69 19h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(-5px * var(--atlas-tail,0)))"/>
+      <path d="M76 18h2" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(5px * var(--atlas-tail,0)))"/>
       <circle cx="60" cy="36.5" r="2" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <rect x="41" y="47" width="38" height="19" rx="2" stroke-width="1.5" fill="currentColor" fill-opacity=".08"/>
       <path d="M46 51h28M46 55h28M46 59h28M46 63h28" stroke-width="1.3" opacity="0.54"/>
       <path d="M56 72v2h8v-2" stroke-width="1.6"/>
+      <circle cx="60" cy="36.5" r="4" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-on,0));transform-origin:60px 36.5px;transform:scale(calc(1 + 0.5 * var(--atlas-on,0)))"/>
     </g>
   </symbol>
   <symbol id="jmp1" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="5" y="24" width="110" height="30" rx="2"/>
-      <rect x="30" y="27.5" width="67" height="23" rx="2" stroke-width="1.4" fill="currentColor" fill-opacity=".08"/>
+      <rect x="30" y="27.5" width="67" height="23" rx="2" stroke-width="1.4" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.13 * var(--atlas-late,0))"/>
       <path d="M9 29v3M9 46v3M111 29v3M111 46v3" stroke-width="1.6"/>
       <circle cx="16" cy="39" r="2.3" stroke-width="1.4"/>
       <circle cx="24" cy="39" r="3.2" stroke-width="1.8"/>
       <circle cx="104" cy="39" r="3.3" stroke-width="1.6"/>
-      <rect x="35" y="33" width="16" height="10" rx="1" stroke-width="1.5" stroke="var(--accent-ink,currentColor)"/>
+      <rect x="35" y="33" width="16" height="10" rx="1" stroke-width="1.5" stroke="var(--accent-ink,currentColor)" fill="var(--accent-ink,currentColor)" style="fill-opacity:calc(.65 * var(--atlas-on,0))"/>
       <path d="M39 39h2M45 39h2" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
       <circle cx="60" cy="38.5" r="5" stroke-width="1.7"/>
-      <path d="M60 34v3M70 35h2M77 35h2M84 35h2M91 35h1M70 42h2M77 42h2M84 42h2M91 42h1" stroke-width="1.8"/>
+      <path d="M60 34v3" stroke-width="1.8" style="transform-origin:60px 38.5px;transform:rotate(var(--atlas-turn,0deg))"/>
+      <path d="M70 35h2" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-pulse,0))"/>
+      <path d="M77 35h2" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-late,0))"/>
+      <path d="M84 35h2" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-tail,0))"/>
+      <path d="M91 35h1" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-pulse,0))"/>
+      <path d="M70 42h2" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-late,0))"/>
+      <path d="M77 42h2" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-tail,0))"/>
+      <path d="M84 42h2" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-pulse,0))"/>
+      <path d="M91 42h1" stroke-width="1.8" style="stroke-width:calc(1.8px + 1.75px * var(--atlas-late,0))"/>
       <circle cx="104" cy="39" r="1.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="104" cy="39" r="5" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:104px 39px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
     </g>
   </symbol>
   <symbol id="whammy" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="30" y="6" width="60" height="66" rx="3"/>
       <rect x="34" y="9" width="29" height="60" rx="3" stroke-width="1.6" fill="currentColor" fill-opacity=".08"/>
-      <rect x="39" y="15" width="19" height="47" rx="2" stroke-width="1.4"/>
-      <path d="M43 20h11M43 25h11M43 30h11M43 35h11M43 40h11M43 45h11M43 50h11M43 55h11" stroke-width="1.4" opacity="0.72"/>
+      <g style="transform-origin:48px 39px;transform:translateY(calc(-3px * var(--atlas-late,0))) scaleY(calc(1 - .19 * var(--atlas-late,0)))">
+        <rect x="39" y="15" width="19" height="47" rx="2" stroke-width="1.4" style="fill-opacity:calc(.08 + 0.24 * var(--atlas-late,0))"/>
+        <path d="M43 20h11M43 25h11M43 30h11M43 35h11M43 40h11M43 45h11M43 50h11M43 55h11" stroke-width="1.4" opacity="0.72"/>
+      </g>
       <circle cx="76.5" cy="25" r="5" stroke-width="1.8"/>
-      <path d="M76 25l3-4M68 13v24M85 13v24" stroke-width="2" stroke="var(--accent-ink,currentColor)" stroke-dasharray=".3 4"/>
+      <path d="M76 25l3-4" stroke-width="2" stroke="var(--accent-ink,currentColor)" stroke-dasharray=".3 4" style="transform-origin:76.5px 25px;transform:rotate(var(--atlas-turn,0deg))"/>
+      <path d="M68 13v24" stroke-width="2" stroke="var(--accent-ink,currentColor)" stroke-dasharray=".3 4"/>
+      <path d="M85 13v24" stroke-width="2" stroke="var(--accent-ink,currentColor)" stroke-dasharray=".3 4"/>
       <path d="M64 44h25M68 49h6" stroke-width="1.4"/>
       <circle cx="83" cy="49" r="1.7" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="79" cy="61" r="5" stroke-width="1.7" fill="currentColor" fill-opacity=".08"/>
       <circle cx="79" cy="61" r="2.4" stroke-width="1.4"/>
+      <circle cx="83" cy="49" r="4" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-on,0));transform-origin:83px 49px;transform:scale(calc(1 + 0.5 * var(--atlas-on,0)))"/>
     </g>
   </symbol>
   <symbol id="chamber" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 65L41 53H102L79 65ZM18 24L41 12V53L18 65Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M18 65L41 53H102L79 65ZM18 24L41 12V53L18 65Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.23 * var(--atlas-late,0))"/>
       <path d="M18 65V24L41 12H102V53L79 65ZM18 24H79L102 12M79 24V65"/>
       <path d="M18 65L41 53H102M41 12V53" stroke-width="1.4" opacity="0.66"/>
       <path d="M30 48L55 28L69 53L92 30" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" stroke-dasharray="4 4"/>
@@ -349,17 +632,27 @@
       <circle cx="55" cy="28" r="2" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="69" cy="53" r="2" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="92" cy="30" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M30 48L55 28L69 53L92 30" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M30 48L55 28L69 53L92 30" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M30 48L55 28L69 53L92 30" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="room" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M16 64L38 48H82L104 64Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M16 64L38 48H82L104 64Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.23 * var(--atlas-late,0))"/>
       <rect x="16" y="14" width="88" height="50" rx="2"/>
       <rect x="38" y="30" width="44" height="18" rx="1" stroke-width="1.6"/>
       <path d="M17 15L38 30M103 15L82 30M17 63L38 48M103 63L82 48" stroke-width="1.5"/>
       <path d="M43 54L24 35L60 20L96 35L77 54" stroke-width="1.6" stroke="var(--accent-ink,currentColor)" stroke-dasharray="4 4"/>
       <circle cx="43" cy="54" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="77" cy="54" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M43 54L24 35L60 20L96 35L77 54" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M43 54L24 35L60 20L96 35L77 54" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M43 54L24 35L60 20L96 35L77 54" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="hall" viewBox="0 0 120 78">
@@ -367,7 +660,10 @@
       <path d="M18 63L42 53H78L102 63Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
       <path d="M11 64H109M17 64V37C17 2 103 2 103 37V64M29 58V37C29 13 91 13 91 37V58"/>
       <path d="M41 53V38C41 23 79 23 79 38V53ZM17 64L41 53M103 64L79 53M17 37H41M79 37H103M60 11V27M31 17L47 30M89 17L73 30" stroke-width="1.4" opacity="0.7"/>
-      <path d="M49 49V40C49 32 71 32 71 40V49Z" stroke-width="1.6" stroke="var(--accent-ink,currentColor)" fill="currentColor" fill-opacity=".08"/>
+      <path d="M49 49V40C49 32 71 32 71 40V49Z" stroke-width="1.6" stroke="var(--accent-ink,currentColor)" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.6 * var(--atlas-pulse,0))"/>
+      <path d="M41 53V38C41 23 79 23 79 38V53" stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-pulse,0);stroke-width:4px"/>
+      <path d="M29 58V37C29 13 91 13 91 37V58" stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-late,0);stroke-width:4px"/>
+      <path d="M17 64V37C17 2 103 2 103 37V64" stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-tail,0);stroke-width:4px"/>
     </g>
   </symbol>
   <symbol id="spring" viewBox="0 0 120 78">
@@ -375,61 +671,106 @@
       <rect x="8" y="16" width="104" height="46" rx="4"/>
       <rect x="13" y="23" width="8" height="32" rx="2" stroke-width="1.5" fill="currentColor" fill-opacity=".08"/>
       <rect x="99" y="23" width="8" height="32" rx="2" stroke-width="1.5" fill="currentColor" fill-opacity=".08"/>
-      <path d="M21 30H28q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0H99M21 48H28q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0H99" stroke-width="1.9" stroke="var(--accent-ink,currentColor)"/>
+      <path d="M21 30H28q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0H99" stroke-width="1.9" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 30px;transform:scaleY(calc(1 + 0.64 * var(--atlas-swing,0)))"/>
+      <path d="M21 48H28q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0H99" stroke-width="1.9" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 48px;transform:scaleY(calc(1 + -0.62 * var(--atlas-swing,0)))"/>
       <circle cx="17" cy="30" r="1.6" stroke="none" fill="currentColor"/>
       <circle cx="17" cy="48" r="1.6" stroke="none" fill="currentColor"/>
       <circle cx="103" cy="30" r="1.6" stroke="none" fill="currentColor"/>
       <circle cx="103" cy="48" r="1.6" stroke="none" fill="currentColor"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M21 30H28q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0H99" pathLength="100" stroke-width="7" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M21 30H28q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0H99" pathLength="100" stroke-width="5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M21 30H28q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0q2-10 4 0t4 0H99" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M21 48H28q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0H99" pathLength="100" stroke-width="7" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M21 48H28q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0H99" pathLength="100" stroke-width="5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M21 48H28q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0q2-8 4 0t4 0H99" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="plate" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="11" width="100" height="56" rx="3"/>
-      <rect x="22" y="20" width="76" height="38" rx="2" stroke-width="1.7" fill="currentColor" fill-opacity=".08"/>
+      <rect x="22" y="20" width="76" height="38" rx="2" stroke-width="1.7" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-pulse,0))"/>
       <path d="M12 13L23 21M108 13L97 21M12 65L23 57M108 65L97 57M34 20L31 11M86 20L89 11M34 58L31 67M86 58L89 67" stroke-width="1.4"/>
       <circle cx="60" cy="39" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <path d="M50 31Q42 39 50 47M70 31Q78 39 70 47" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M42 27Q30 39 42 51M78 27Q90 39 78 51" stroke-width="1.4" opacity="0.7"/>
+      <path d="M50 31Q42 39 50 47M70 31Q78 39 70 47" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 39px;transform:scale(calc(1 + 0.34 * var(--atlas-late,0)))"/>
+      <path d="M42 27Q30 39 42 51M78 27Q90 39 78 51" stroke-width="1.4" opacity="0.7" style="transform-origin:60px 39px;transform:scale(calc(1 + 0.32 * var(--atlas-tail,0)))"/>
+      <circle cx="60" cy="39" r="6" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:60px 39px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
     </g>
   </symbol>
   <symbol id="huge" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10 62L16 40L29 20L38 28L49 13L59 17L71 9L88 24L95 22L110 62L93 38L73 30L60 35L51 27L32 39Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M10 62L16 40L29 20L38 28L49 13L59 17L71 9L88 24L95 22L110 62L93 38L73 30L60 35L51 27L32 39Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.18 * var(--atlas-tail,0))"/>
       <path d="M10 62L16 40L29 20L38 28L49 13L59 17L71 9L88 24L95 22L110 62M19 63L41 56L58 59L77 54L101 63"/>
       <path d="M18 51L38 28M59 17L53 24M71 9L79 25L88 24M95 22L91 32L102 49M31 66H89" stroke-width="1.4" opacity="0.64"/>
-      <path d="M46 47Q39 41 46 35M53 43Q50 41 53 39M74 47Q81 41 74 35M67 43Q70 41 67 39" stroke-width="1.6" stroke="var(--accent-ink,currentColor)"/>
+      <path d="M46 47Q39 41 46 35M53 43Q50 41 53 39M74 47Q81 41 74 35M67 43Q70 41 67 39" stroke-width="1.6" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 41px;transform:scale(calc(1 + 0.48 * var(--atlas-late,0)))"/>
       <circle cx="60" cy="41" r="2" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="60" cy="41" r="6" stroke="none" fill="var(--accent-ink,currentColor)" opacity="0" style="opacity:calc(.32 * var(--atlas-pulse,0));transform-origin:60px 41px;transform:scale(calc(1 + 0.5 * var(--atlas-pulse,0)))"/>
     </g>
   </symbol>
   <symbol id="cloud" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M25 54C8 54 6 32 25 30C27 17 43 11 54 18C64 3 85 11 87 26C109 25 113 54 94 54Z" fill="currentColor" fill-opacity=".08"/>
+      <path d="M25 54C8 54 6 32 25 30C27 17 43 11 54 18C64 3 85 11 87 26C109 25 113 54 94 54Z" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.17 * var(--atlas-late,0))"/>
       <path d="M25 30q5-1 9 2M54 18l4 5M87 26q-5 0-8 3M30 62q10-5 20 0t20 0t20 0" stroke-width="1.4" opacity="0.72"/>
-      <path d="M32 40h4m4-4v8m5-13v18m5-12v6m5-11v16m5-12v8m5-10v12m5-9v6m5-7v8m5-6v4m5-2h3" stroke-width="1.9" stroke="var(--accent-ink,currentColor)"/>
+      <path d="M32 40h4m4-4v8m5-13v18m5-12v6m5-11v16m5-12v8m5-10v12m5-9v6m5-7v8m5-6v4m5-2h3" stroke-width="1.9" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 40px;transform:scaleY(calc(1 + 0.39 * var(--atlas-swing,0)))"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M30 62q10-5 20 0t20 0t20 0" pathLength="100" stroke-width="6" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M30 62q10-5 20 0t20 0t20 0" pathLength="100" stroke-width="4" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M30 62q10-5 20 0t20 0t20 0" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="echo" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 61H108" stroke-width="1.4"/>
       <path d="M18 15C45 37 72 46 102 52" stroke-width="1.4" opacity="0.65" stroke-dasharray="3 4"/>
-      <path d="M18 60V15" stroke-width="2.3" stroke="var(--accent-ink,currentColor)"/><circle cx="18" cy="15" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <path d="M32 60V25" stroke-width="2.3" stroke="var(--accent-ink,currentColor)"/><circle cx="32" cy="25" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <path d="M46 60V34" stroke-width="2.3" stroke="var(--accent-ink,currentColor)"/><circle cx="46" cy="34" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <path d="M60 60V40" stroke-width="2.3" stroke="var(--accent-ink,currentColor)"/><circle cx="60" cy="40" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <path d="M74 60V45" stroke-width="2.3" stroke="var(--accent-ink,currentColor)"/><circle cx="74" cy="45" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <path d="M88 60V49" stroke-width="2.3" stroke="var(--accent-ink,currentColor)"/><circle cx="88" cy="49" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <path d="M102 60V52" stroke-width="2.3" stroke="var(--accent-ink,currentColor)"/><circle cx="102" cy="52" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <path d="M18 60V15" stroke-width="2.3" stroke="var(--accent-ink,currentColor)" style="stroke-width:calc(2.3px + 3px * max(0, 1 - 6 * abs(var(--atlas-cycle,0) - 0.125)) * var(--atlas-on,0))"/>
+      <circle cx="18" cy="15" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <path d="M32 60V25" stroke-width="2.3" stroke="var(--accent-ink,currentColor)" style="stroke-width:calc(2.3px + 3px * max(0, 1 - 6 * abs(var(--atlas-cycle,0) - 0.25)) * var(--atlas-on,0))"/>
+      <circle cx="32" cy="25" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <path d="M46 60V34" stroke-width="2.3" stroke="var(--accent-ink,currentColor)" style="stroke-width:calc(2.3px + 3px * max(0, 1 - 6 * abs(var(--atlas-cycle,0) - 0.375)) * var(--atlas-on,0))"/>
+      <circle cx="46" cy="34" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <path d="M60 60V40" stroke-width="2.3" stroke="var(--accent-ink,currentColor)" style="stroke-width:calc(2.3px + 3px * max(0, 1 - 6 * abs(var(--atlas-cycle,0) - 0.5)) * var(--atlas-on,0))"/>
+      <circle cx="60" cy="40" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <path d="M74 60V45" stroke-width="2.3" stroke="var(--accent-ink,currentColor)" style="stroke-width:calc(2.3px + 3px * max(0, 1 - 6 * abs(var(--atlas-cycle,0) - 0.625)) * var(--atlas-on,0))"/>
+      <circle cx="74" cy="45" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <path d="M88 60V49" stroke-width="2.3" stroke="var(--accent-ink,currentColor)" style="stroke-width:calc(2.3px + 3px * max(0, 1 - 6 * abs(var(--atlas-cycle,0) - 0.75)) * var(--atlas-on,0))"/>
+      <circle cx="88" cy="49" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <path d="M102 60V52" stroke-width="2.3" stroke="var(--accent-ink,currentColor)" style="stroke-width:calc(2.3px + 3px * max(0, 1 - 6 * abs(var(--atlas-cycle,0) - 0.875)) * var(--atlas-on,0))"/>
+      <circle cx="102" cy="52" r="2.3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M18 15C45 37 72 46 102 52" pathLength="100" stroke-width="7" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M18 15C45 37 72 46 102 52" pathLength="100" stroke-width="5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M18 15C45 37 72 46 102 52" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="sfx" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 56L39 20L68 34L95 15M68 34L93 56" stroke-width="1.7"/>
       <path d="M22 56L68 34M39 20L93 56M95 15L93 56" stroke-width="1.4" opacity="0.46" stroke-dasharray="3 4"/>
-      <circle cx="22" cy="56" r="5" stroke-width="1.6" fill="currentColor" fill-opacity=".08"/><circle cx="22" cy="56" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <circle cx="39" cy="20" r="6" stroke-width="1.6" fill="currentColor" fill-opacity=".08"/><circle cx="39" cy="20" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <circle cx="68" cy="34" r="8" stroke-width="1.6" fill="currentColor" fill-opacity=".08"/><circle cx="68" cy="34" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <circle cx="95" cy="15" r="5" stroke-width="1.6" fill="currentColor" fill-opacity=".08"/><circle cx="95" cy="15" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <circle cx="93" cy="56" r="6" stroke-width="1.6" fill="currentColor" fill-opacity=".08"/><circle cx="93" cy="56" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="22" cy="56" r="5" stroke-width="1.6" fill="currentColor" fill-opacity=".08" style="transform-origin:22px 56px;transform:scale(calc(1 + 0.47 * var(--atlas-pulse,0)));fill-opacity:calc(.08 + 0.38 * var(--atlas-pulse,0))"/>
+      <circle cx="22" cy="56" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="39" cy="20" r="6" stroke-width="1.6" fill="currentColor" fill-opacity=".08" style="transform-origin:39px 20px;transform:scale(calc(1 + 0.47 * var(--atlas-pulse,0)));fill-opacity:calc(.08 + 0.38 * var(--atlas-pulse,0))"/>
+      <circle cx="39" cy="20" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="68" cy="34" r="8" stroke-width="1.6" fill="currentColor" fill-opacity=".08" style="transform-origin:68px 34px;transform:scale(calc(1 + 0.47 * var(--atlas-late,0)));fill-opacity:calc(.08 + 0.38 * var(--atlas-late,0))"/>
+      <circle cx="68" cy="34" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="95" cy="15" r="5" stroke-width="1.6" fill="currentColor" fill-opacity=".08" style="transform-origin:95px 15px;transform:scale(calc(1 + 0.47 * var(--atlas-tail,0)));fill-opacity:calc(.08 + 0.38 * var(--atlas-tail,0))"/>
+      <circle cx="95" cy="15" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="93" cy="56" r="6" stroke-width="1.6" fill="currentColor" fill-opacity=".08" style="transform-origin:93px 56px;transform:scale(calc(1 + 0.47 * var(--atlas-tail,0)));fill-opacity:calc(.08 + 0.38 * var(--atlas-tail,0))"/>
+      <circle cx="93" cy="56" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M22 56L39 20L68 34L95 15" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M22 56L39 20L68 34L95 15" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M22 56L39 20L68 34L95 15" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M22 56L39 20L68 34L93 56" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M22 56L39 20L68 34L93 56" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M22 56L39 20L68 34L93 56" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="parallel" viewBox="0 0 120 78">
@@ -437,15 +778,34 @@
       <path d="M8 39H24V21H40M24 39V57H40M80 21H96V39H112M80 57H96V39M107 34L112 39L107 44" stroke-width="1.8"/>
       <circle cx="24" cy="39" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
       <circle cx="96" cy="39" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <rect x="40" y="10" width="40" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08"/><path d="M51 27v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="40" y="46" width="40" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08"/><path d="M51 63v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
+      <rect x="40" y="10" width="40" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.36 * var(--atlas-late,0))"/>
+      <path d="M51 27v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 21px;transform:scaleY(calc(1 + 0.43 * var(--atlas-late,0)))"/>
+      <rect x="40" y="46" width="40" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.36 * var(--atlas-late,0))"/>
+      <path d="M51 63v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 57px;transform:scaleY(calc(1 + 0.43 * var(--atlas-late,0)))"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M8 39H24V21H96V39H112" pathLength="100" stroke-width="7" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M8 39H24V21H96V39H112" pathLength="100" stroke-width="5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M8 39H24V21H96V39H112" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M8 39H24V57H96V39H112" pathLength="100" stroke-width="7" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M8 39H24V57H96V39H112" pathLength="100" stroke-width="5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M8 39H24V57H96V39H112" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="series" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 39H16M50 39H70M104 39H114M59 35L64 39L59 43M109 34L114 39L109 44" stroke-width="1.8"/>
-      <rect x="16" y="28" width="34" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08"/><path d="M24 45v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
-      <rect x="70" y="28" width="34" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08"/><path d="M78 45v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
+      <rect x="16" y="28" width="34" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.36 * var(--atlas-pulse,0))"/>
+      <path d="M24 45v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 39px;transform:scaleY(calc(1 + 0.43 * var(--atlas-pulse,0)))"/>
+      <rect x="70" y="28" width="34" height="22" rx="3" stroke-width="2.2" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.36 * var(--atlas-tail,0))"/>
+      <path d="M78 45v-12m5 3v8m5-6v5m5-4v3m4-2v2" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 39px;transform:scaleY(calc(1 + 0.43 * var(--atlas-tail,0)))"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M6 39H114" pathLength="100" stroke-width="7" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M6 39H114" pathLength="100" stroke-width="5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M6 39H114" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="cab-1x4" viewBox="0 0 120 78">
@@ -453,7 +813,9 @@
       <rect x="36" y="14.5" width="48" height="47" rx="4"/>
       <rect x="40" y="18.5" width="40" height="39" rx="2" stroke-width="1.4"/>
       <path d="M42 63.5h8M70 63.5h8" stroke-width="2.8"/>
-      <circle cx="60" cy="38" r="12" stroke-width="1.9" fill="currentColor" fill-opacity=".08"/><circle cx="60" cy="38" r="9" stroke-width="1.2" opacity=".58"/><circle cx="60" cy="38" r="4.0" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
+      <circle cx="60" cy="38" r="12" stroke-width="1.9" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-late,0))"/>
+      <circle cx="60" cy="38" r="9" stroke-width="1.2" opacity=".58" style="transform-origin:60px 38px;transform:scale(calc(1 + 0.16 * var(--atlas-swing,0)))"/>
+      <circle cx="60" cy="38" r="4.0" stroke-width="1.7" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 38px;transform:scale(calc(1 + 0.38 * var(--atlas-swing,0)));fill-opacity:calc(.65 * var(--atlas-on,0))" fill="var(--accent-ink,currentColor)"/>
     </g>
   </symbol>
   <symbol id="cab-1x6" viewBox="0 0 120 78">
@@ -461,7 +823,9 @@
       <rect x="31" y="12.5" width="58" height="51" rx="4"/>
       <rect x="35" y="16.5" width="50" height="43" rx="2" stroke-width="1.4"/>
       <path d="M37 65.5h8M75 65.5h8" stroke-width="2.8"/>
-      <circle cx="60" cy="38" r="16" stroke-width="1.9" fill="currentColor" fill-opacity=".08"/><circle cx="60" cy="38" r="13" stroke-width="1.2" opacity=".58"/><circle cx="60" cy="38" r="5.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
+      <circle cx="60" cy="38" r="16" stroke-width="1.9" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-late,0))"/>
+      <circle cx="60" cy="38" r="13" stroke-width="1.2" opacity=".58" style="transform-origin:60px 38px;transform:scale(calc(1 + 0.16 * var(--atlas-swing,0)))"/>
+      <circle cx="60" cy="38" r="5.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 38px;transform:scale(calc(1 + 0.38 * var(--atlas-swing,0)));fill-opacity:calc(.65 * var(--atlas-on,0))" fill="var(--accent-ink,currentColor)"/>
     </g>
   </symbol>
   <symbol id="cab-2x15" viewBox="0 0 120 78">
@@ -469,8 +833,12 @@
       <rect x="11" y="11" width="98" height="54" rx="4"/>
       <rect x="15" y="15" width="90" height="46" rx="2" stroke-width="1.4"/>
       <path d="M17 67h8M95 67h8" stroke-width="2.8"/>
-      <circle cx="38" cy="38" r="18" stroke-width="1.9" fill="currentColor" fill-opacity=".08"/><circle cx="38" cy="38" r="15" stroke-width="1.2" opacity=".58"/><circle cx="38" cy="38" r="6.0" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
-      <circle cx="82" cy="38" r="18" stroke-width="1.9" fill="currentColor" fill-opacity=".08"/><circle cx="82" cy="38" r="15" stroke-width="1.2" opacity=".58"/><circle cx="82" cy="38" r="6.0" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
+      <circle cx="38" cy="38" r="18" stroke-width="1.9" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-late,0))"/>
+      <circle cx="38" cy="38" r="15" stroke-width="1.2" opacity=".58" style="transform-origin:38px 38px;transform:scale(calc(1 + 0.16 * var(--atlas-swing,0)))"/>
+      <circle cx="38" cy="38" r="6.0" stroke-width="1.7" stroke="var(--accent-ink,currentColor)" style="transform-origin:38px 38px;transform:scale(calc(1 + 0.38 * var(--atlas-swing,0)));fill-opacity:calc(.65 * var(--atlas-on,0))" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="82" cy="38" r="18" stroke-width="1.9" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-late,0))"/>
+      <circle cx="82" cy="38" r="15" stroke-width="1.2" opacity=".58" style="transform-origin:82px 38px;transform:scale(calc(1 + 0.16 * var(--atlas-swing,0)))"/>
+      <circle cx="82" cy="38" r="6.0" stroke-width="1.7" stroke="var(--accent-ink,currentColor)" style="transform-origin:82px 38px;transform:scale(calc(1 + 0.38 * var(--atlas-swing,0)));fill-opacity:calc(.65 * var(--atlas-on,0))" fill="var(--accent-ink,currentColor)"/>
     </g>
   </symbol>
   <symbol id="cab-3x10" viewBox="0 0 120 78">
@@ -478,9 +846,15 @@
       <rect x="29.5" y="8" width="61" height="60" rx="4"/>
       <rect x="33.5" y="12" width="53" height="52" rx="2" stroke-width="1.4"/>
       <path d="M35.5 70h8M76.5 70h8" stroke-width="2.8"/>
-      <circle cx="47" cy="26" r="10" stroke-width="1.9" fill="currentColor" fill-opacity=".08"/><circle cx="47" cy="26" r="7" stroke-width="1.2" opacity=".58"/><circle cx="47" cy="26" r="3.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
-      <circle cx="73" cy="26" r="10" stroke-width="1.9" fill="currentColor" fill-opacity=".08"/><circle cx="73" cy="26" r="7" stroke-width="1.2" opacity=".58"/><circle cx="73" cy="26" r="3.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
-      <circle cx="60" cy="49" r="10" stroke-width="1.9" fill="currentColor" fill-opacity=".08"/><circle cx="60" cy="49" r="7" stroke-width="1.2" opacity=".58"/><circle cx="60" cy="49" r="3.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)"/>
+      <circle cx="47" cy="26" r="10" stroke-width="1.9" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-late,0))"/>
+      <circle cx="47" cy="26" r="7" stroke-width="1.2" opacity=".58" style="transform-origin:47px 26px;transform:scale(calc(1 + 0.16 * var(--atlas-swing,0)))"/>
+      <circle cx="47" cy="26" r="3.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)" style="transform-origin:47px 26px;transform:scale(calc(1 + 0.38 * var(--atlas-swing,0)));fill-opacity:calc(.65 * var(--atlas-on,0))" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="73" cy="26" r="10" stroke-width="1.9" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-late,0))"/>
+      <circle cx="73" cy="26" r="7" stroke-width="1.2" opacity=".58" style="transform-origin:73px 26px;transform:scale(calc(1 + 0.16 * var(--atlas-swing,0)))"/>
+      <circle cx="73" cy="26" r="3.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)" style="transform-origin:73px 26px;transform:scale(calc(1 + 0.38 * var(--atlas-swing,0)));fill-opacity:calc(.65 * var(--atlas-on,0))" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="60" cy="49" r="10" stroke-width="1.9" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.16 * var(--atlas-late,0))"/>
+      <circle cx="60" cy="49" r="7" stroke-width="1.2" opacity=".58" style="transform-origin:60px 49px;transform:scale(calc(1 + 0.16 * var(--atlas-swing,0)))"/>
+      <circle cx="60" cy="49" r="3.3" stroke-width="1.7" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 49px;transform:scale(calc(1 + 0.38 * var(--atlas-swing,0)));fill-opacity:calc(.65 * var(--atlas-on,0))" fill="var(--accent-ink,currentColor)"/>
     </g>
   </symbol>
   <symbol id="reels" viewBox="0 0 120 78">
@@ -489,53 +863,129 @@
       <path d="M24 40L45 56H75L96 40" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
       <rect x="48" y="47" width="9" height="8" rx="1" stroke-width="1.4" fill="currentColor" fill-opacity=".08"/>
       <rect x="63" y="47" width="9" height="8" rx="1" stroke-width="1.4" fill="currentColor" fill-opacity=".08"/>
-      <circle cx="36" cy="31" r="15" stroke-width="2.1" fill="currentColor" fill-opacity=".08"/><circle cx="36" cy="31" r="3" stroke-width="1.5"/><circle cx="36" cy="22" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/><circle cx="28" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/><circle cx="44" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
-      <circle cx="84" cy="31" r="15" stroke-width="2.1" fill="currentColor" fill-opacity=".08"/><circle cx="84" cy="31" r="3" stroke-width="1.5"/><circle cx="84" cy="22" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/><circle cx="76" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/><circle cx="92" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <circle cx="36" cy="31" r="15" stroke-width="2.1" fill="currentColor" fill-opacity=".08"/>
+      <circle cx="36" cy="31" r="3" stroke-width="1.5"/>
+      <g style="transform-origin:36px 31px;transform:rotate(calc(-360deg * var(--atlas-cycle,0)))">
+        <circle cx="36" cy="22" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+        <circle cx="28" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+        <circle cx="44" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      </g>
+      <circle cx="84" cy="31" r="15" stroke-width="2.1" fill="currentColor" fill-opacity=".08"/>
+      <circle cx="84" cy="31" r="3" stroke-width="1.5"/>
+      <g style="transform-origin:84px 31px;transform:rotate(calc(-360deg * var(--atlas-cycle,0)))">
+        <circle cx="84" cy="22" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+        <circle cx="76" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+        <circle cx="92" cy="35" r="3" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      </g>
       <path d="M18 61h15M86 61h4M95 61h4" stroke-width="1.5"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M24 40L45 56H75L96 40" pathLength="100" stroke-width="7" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M24 40L45 56H75L96 40" pathLength="100" stroke-width="5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M24 40L45 56H75L96 40" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="bbd" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M16 23H27V14H38V23H49V14H60V23H71V14H82V23H93V14H104" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
       <path d="M8 38H18M38 38H50M70 38H82M102 38H112M43 34L48 38L43 42M75 34L80 38L75 42" stroke-width="1.5"/>
-      <path d="M18 34V54q10 9 20 0V34"/><path d="M18 42v12q10 9 20 0V42Z" stroke="none" fill="currentColor" fill-opacity=".08"/><path d="M22 42h12" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M50 34V54q10 9 20 0V34"/><path d="M50 46v8q10 9 20 0V46Z" stroke="none" fill="currentColor" fill-opacity=".08"/><path d="M54 46h12" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M82 34V54q10 9 20 0V34"/><path d="M82 50v4q10 9 20 0V50Z" stroke="none" fill="currentColor" fill-opacity=".08"/><path d="M86 50h12" stroke-width="1.8" stroke="var(--accent-ink,currentColor)"/>
+      <path d="M18 34V54q10 9 20 0V34"/>
+      <path d="M18 42v12q10 9 20 0V42Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.6 * var(--atlas-pulse,0));transform-origin:60px 58px;transform:scaleY(calc(1 + 0.36 * var(--atlas-pulse,0)))"/>
+      <path d="M22 42h12" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(-5.76px * var(--atlas-pulse,0)))"/>
+      <path d="M50 34V54q10 9 20 0V34"/>
+      <path d="M50 46v8q10 9 20 0V46Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.6 * var(--atlas-late,0));transform-origin:60px 58px;transform:scaleY(calc(1 + 0.62 * var(--atlas-late,0)))"/>
+      <path d="M54 46h12" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(-7.44px * var(--atlas-late,0)))"/>
+      <path d="M82 34V54q10 9 20 0V34"/>
+      <path d="M82 50v4q10 9 20 0V50Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.6 * var(--atlas-tail,0));transform-origin:60px 58px;transform:scaleY(calc(1 + 1.12 * var(--atlas-tail,0)))"/>
+      <path d="M86 50h12" stroke-width="1.8" stroke="var(--accent-ink,currentColor)" style="transform:translateY(calc(-8.96px * var(--atlas-tail,0)))"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M16 23H27V14H38V23H49V14H60V23H71V14H82V23H93V14H104" pathLength="100" stroke-width="6.5" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M16 23H27V14H38V23H49V14H60V23H71V14H82V23H93V14H104" pathLength="100" stroke-width="4.5" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M16 23H27V14H38V23H49V14H60V23H71V14H82V23H93V14H104" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="stereo" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="11" y="15" width="15" height="48" rx="2" stroke-width="2.2" fill="currentColor" fill-opacity=".08"/><circle cx="18.5" cy="27" r="3.1" stroke-width="1.4"/><circle cx="18.5" cy="48" r="4.6" stroke-width="1.4"/>
-      <rect x="94" y="15" width="15" height="48" rx="2" stroke-width="2.2" fill="currentColor" fill-opacity=".08"/><circle cx="101.5" cy="27" r="3.1" stroke-width="1.4"/><circle cx="101.5" cy="48" r="4.6" stroke-width="1.4"/>
+      <rect x="11" y="15" width="15" height="48" rx="2" stroke-width="2.2" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.3 * var(--atlas-pulse,0))"/>
+      <circle cx="18.5" cy="27" r="3.1" stroke-width="1.4" fill="var(--accent-ink,currentColor)" style="fill-opacity:calc(.65 * var(--atlas-pulse,0))"/>
+      <circle cx="18.5" cy="48" r="4.6" stroke-width="1.4" fill="var(--accent-ink,currentColor)" style="fill-opacity:calc(.65 * var(--atlas-pulse,0))"/>
+      <rect x="94" y="15" width="15" height="48" rx="2" stroke-width="2.2" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.3 * var(--atlas-tail,0))"/>
+      <circle cx="101.5" cy="27" r="3.1" stroke-width="1.4" fill="var(--accent-ink,currentColor)" style="fill-opacity:calc(.65 * var(--atlas-tail,0))"/>
+      <circle cx="101.5" cy="48" r="4.6" stroke-width="1.4" fill="var(--accent-ink,currentColor)" style="fill-opacity:calc(.65 * var(--atlas-tail,0))"/>
       <path d="M35 28H85l-8-7M85 28l-8 7" stroke="var(--accent-ink,currentColor)"/>
       <path d="M85 50H35l8 7M35 50l8-7"/>
       <path d="M60 18V60" stroke-width="1.4" opacity="0.4" stroke-dasharray="2 4"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M35 28H85" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * min(1,2 * var(--atlas-cycle,0)))" opacity="0.29"/>
+        <path d="M35 28H85" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * min(1,2 * var(--atlas-cycle,0)))"/>
+        <path d="M35 28H85" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * min(1,2 * var(--atlas-cycle,0)))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M85 50H35" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * max(0,2 * var(--atlas-cycle,0) - 1))" opacity="0.29"/>
+        <path d="M85 50H35" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * max(0,2 * var(--atlas-cycle,0) - 1))"/>
+        <path d="M85 50H35" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * max(0,2 * var(--atlas-cycle,0) - 1))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="swell" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M13 60H107" stroke-width="1.4"/>
-      <path d="M16 54C46 54 58 38 70 20S77 54 105 54Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
-      <path d="M26 54v-2M34 54v-4M42 54v-7M50 54V42M58 54V35M66 54V24M74 54V16M82 54V33M90 54V47M98 54V52" stroke-width="1.4" opacity="0.68"/>
+      <path d="M16 54C46 54 58 38 70 20S77 54 105 54Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.18 * var(--atlas-tail,0))"/>
+      <path d="M26 54v-2" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-pulse,0)))"/>
+      <path d="M34 54v-4" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-pulse,0)))"/>
+      <path d="M42 54v-7" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-pulse,0)))"/>
+      <path d="M50 54V42" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-pulse,0)))"/>
+      <path d="M58 54V35" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-late,0)))"/>
+      <path d="M66 54V24" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-late,0)))"/>
+      <path d="M74 54V16" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-late,0)))"/>
+      <path d="M82 54V33" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-late,0)))"/>
+      <path d="M90 54V47" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-tail,0)))"/>
+      <path d="M98 54V52" stroke-width="1.4" opacity="0.68" style="transform-origin:60px 54px;transform:scaleY(calc(1 + -0.42 * var(--atlas-tail,0)))"/>
       <path d="M16 54C46 54 58 38 70 20S77 54 105 54" stroke="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M16 54C46 54 58 38 70 20S77 54 105 54" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M16 54C46 54 58 38 70 20S77 54 105 54" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M16 54C46 54 58 38 70 20S77 54 105 54" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="octaves" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 24H108M12 54H108M60 12V66" stroke-width="1.4" opacity="0.42" stroke-dasharray="2 4"/>
-      <path d="M12 24q12-22 24 0t24 0t24 0t24 0V24Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
-      <path d="M12 54q24-22 48 0t48 0V54Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M12 24q12-22 24 0t24 0t24 0t24 0V24Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.2 * var(--atlas-pulse,0))"/>
+      <path d="M12 54q24-22 48 0t48 0V54Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.2 * var(--atlas-tail,0))"/>
       <path d="M12 24q12-22 24 0t24 0t24 0t24 0"/>
       <path d="M12 54q24-22 48 0t48 0" stroke="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M12 24q12-22 24 0t24 0t24 0t24 0" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M12 24q12-22 24 0t24 0t24 0t24 0" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M12 24q12-22 24 0t24 0t24 0t24 0" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M12 54q24-22 48 0t48 0" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M12 54q24-22 48 0t48 0" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M12 54q24-22 48 0t48 0" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="detune" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 24H108M12 54H108M60 12V66" stroke-width="1.4" opacity="0.42" stroke-dasharray="2 4"/>
-      <path d="M12 24q13-22 26 0t26 0t26 0q9 15 18 9V24Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
-      <path d="M12 54q11-22 22 0t22 0t22 0t22 0q4-8 8-10V54Z" stroke="none" fill="currentColor" fill-opacity=".08"/>
+      <path d="M12 24q13-22 26 0t26 0t26 0q9 15 18 9V24Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.2 * var(--atlas-pulse,0))"/>
+      <path d="M12 54q11-22 22 0t22 0t22 0t22 0q4-8 8-10V54Z" stroke="none" fill="currentColor" fill-opacity=".08" style="fill-opacity:calc(.08 + 0.2 * var(--atlas-tail,0))"/>
       <path d="M12 24q13-22 26 0t26 0t26 0q9 15 18 9"/>
       <path d="M12 54q11-22 22 0t22 0t22 0t22 0q4-8 8-10" stroke="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M12 24q13-22 26 0t26 0t26 0q9 15 18 9" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M12 24q13-22 26 0t26 0t26 0q9 15 18 9" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M12 24q13-22 26 0t26 0t26 0q9 15 18 9" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M12 54q11-22 22 0t22 0t22 0t22 0q4-8 8-10" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M12 54q11-22 22 0t22 0t22 0t22 0q4-8 8-10" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M12 54q11-22 22 0t22 0t22 0t22 0q4-8 8-10" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="stairs" viewBox="0 0 120 78">
@@ -545,14 +995,49 @@
       <path d="M29 49V61M45 38V50M61 27V39M77 17V28" stroke-width="1.4" opacity="0.48" stroke-dasharray="2 3"/>
       <circle cx="93" cy="12" r="2.6" stroke="none" fill="currentColor"/>
       <circle cx="107" cy="22" r="2.6" stroke="none" fill="var(--accent-ink,currentColor)"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M13 55H29V44H45V33H61V22H77V12H93" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M13 55H29V44H45V33H61V22H77V12H93" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M13 55H29V44H45V33H61V22H77V12H93" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M29 66H45V55H61V44H77V33H93V22H107" pathLength="100" stroke-width="8" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M29 66H45V55H61V44H77V33H93V22H107" pathLength="100" stroke-width="6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M29 66H45V55H61V44H77V33H93V22H107" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
   <symbol id="diffuse" viewBox="0 0 120 78">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 40H109" stroke-width="1.4" opacity="0.4" stroke-dasharray="2 4"/>
-      <path d="M15 12Q50 30 106 36M15 66Q50 49 106 44" stroke-width="1.3" opacity="0.48" stroke-dasharray="3 4"/>
-      <path d="M15 63V16M26 56V22M36 51V30M45 55V26M53 48V34M60 51V31" stroke="var(--accent-ink,currentColor)"/>
-      <path d="M66 46V35M72 49V32M77 45V38M82 48V35M87 45V37M91 46V34M95 43V38M99 45V36M103 42V39M107 43V37" stroke-width="1.8"/>
+      <path d="M15 12Q50 30 106 36" stroke-width="1.3" opacity="0.48" stroke-dasharray="3 4"/>
+      <path d="M15 66Q50 49 106 44" stroke-width="1.3" opacity="0.48" stroke-dasharray="3 4"/>
+      <path d="M15 63V16" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-pulse,0)))"/>
+      <path d="M26 56V22" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-pulse,0)))"/>
+      <path d="M36 51V30" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-pulse,0)))"/>
+      <path d="M45 55V26" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-pulse,0)))"/>
+      <path d="M53 48V34" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-pulse,0)))"/>
+      <path d="M60 51V31" stroke="var(--accent-ink,currentColor)" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-late,0)))"/>
+      <path d="M66 46V35" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-late,0)))"/>
+      <path d="M72 49V32" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-late,0)))"/>
+      <path d="M77 45V38" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-late,0)))"/>
+      <path d="M82 48V35" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-late,0)))"/>
+      <path d="M87 45V37" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-tail,0)))"/>
+      <path d="M91 46V34" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-tail,0)))"/>
+      <path d="M95 43V38" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-tail,0)))"/>
+      <path d="M99 45V36" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-tail,0)))"/>
+      <path d="M103 42V39" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-tail,0)))"/>
+      <path d="M107 43V37" stroke-width="1.8" style="transform-origin:60px 40px;transform:scaleY(calc(1 + -0.56 * var(--atlas-tail,0)))"/>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M15 12Q50 30 106 36" pathLength="100" stroke-width="6.6" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M15 12Q50 30 106 36" pathLength="100" stroke-width="4.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M15 12Q50 30 106 36" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
+      <g stroke="var(--accent-ink,currentColor)" opacity="0" style="opacity:var(--atlas-on,0)">
+        <path d="M15 66Q50 49 106 44" pathLength="100" stroke-width="6.6" stroke-dasharray="10 110" style="stroke-dashoffset:calc(10 - 100 * var(--atlas-cycle,0))" opacity="0.29"/>
+        <path d="M15 66Q50 49 106 44" pathLength="100" stroke-width="4.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))"/>
+        <path d="M15 66Q50 49 106 44" pathLength="100" stroke-width="2.6" stroke-dasharray="0.1 110" style="stroke-dashoffset:calc(0 - 100 * var(--atlas-cycle,0))" stroke="white"/>
+      </g>
     </g>
   </symbol>
 </svg>

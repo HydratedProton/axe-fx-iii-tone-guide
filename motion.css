@@ -1,29 +1,67 @@
-/* Only the first actual pointer on each illustrated face moves. The SVG still
-   renders normally as a standalone image or without CSS custom properties. */
+/* Timelines live on the individual SVG instance. Nested symbols inherit the
+   animated properties across both external and inline <use> references. */
 @property --atlas-turn { syntax:"<angle>"; inherits:true; initial-value:0deg }
 @property --atlas-lamp { syntax:"<number>"; inherits:true; initial-value:0 }
 @property --atlas-low { syntax:"<number>"; inherits:true; initial-value:1 }
 @property --atlas-mid { syntax:"<number>"; inherits:true; initial-value:1 }
 @property --atlas-high { syntax:"<number>"; inherits:true; initial-value:1 }
-.trace-control,.signal-trace { display:none }
+@property --atlas-pulse { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --atlas-late { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --atlas-tail { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --atlas-swing { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --atlas-cycle { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --atlas-on { syntax:"<number>"; inherits:true; initial-value:0 }
+
+@keyframes atlas-gesture {
+  0%,100% {
+    --atlas-turn:0deg; --atlas-lamp:0; --atlas-on:0;
+    --atlas-pulse:0; --atlas-late:0; --atlas-tail:0; --atlas-swing:0;
+    --atlas-low:1; --atlas-mid:1; --atlas-high:1
+  }
+  9% { --atlas-lamp:.72; --atlas-on:1; --atlas-late:0 }
+  14% { --atlas-low:.61; --atlas-mid:.89; --atlas-high:.41 }
+  18% { --atlas-swing:1 }
+  22% { --atlas-pulse:1; --atlas-lamp:.38; --atlas-turn:92deg }
+  28% { --atlas-low:.96; --atlas-mid:.43; --atlas-high:.79; --atlas-tail:0 }
+  33% { --atlas-turn:78deg; --atlas-lamp:.65 }
+  39% { --atlas-swing:-1; --atlas-low:.55; --atlas-mid:.8; --atlas-high:.63 }
+  41% { --atlas-late:1 }
+  46% { --atlas-pulse:0 }
+  51% { --atlas-low:.89; --atlas-mid:.63; --atlas-high:.98; --atlas-lamp:.34 }
+  60% { --atlas-turn:66deg; --atlas-swing:.7 }
+  61% { --atlas-tail:1; --atlas-low:.71; --atlas-mid:.96; --atlas-high:.48 }
+  66% { --atlas-lamp:.58 }
+  71% { --atlas-late:0; --atlas-low:.88; --atlas-mid:.52; --atlas-high:.78 }
+  78% { --atlas-swing:-.23 }
+  82% { --atlas-low:.58; --atlas-mid:.81; --atlas-high:.53 }
+  84% { --atlas-on:1; --atlas-turn:-5deg }
+  93% { --atlas-tail:0; --atlas-lamp:0 }
+}
+@keyframes atlas-travel { from { --atlas-cycle:0 } to { --atlas-cycle:1 } }
+@keyframes dial-readout {
+  0%,100% { stroke-dashoffset:.722 }
+  22% { stroke-dashoffset:.357 }
+  33% { stroke-dashoffset:.413 }
+  60% { stroke-dashoffset:.46 }
+  84% { stroke-dashoffset:.742 }
+}
+@keyframes atlas-accent {
+  0%,100% { opacity:0; transform:translateY(-45%) scale(.87) }
+  12%,82% { opacity:1; transform:translateY(-50%) scale(1) }
+}
 @keyframes atlas-scope {
   from { transform:translate3d(-6%,0,0) }
   to   { transform:translate3d(7%,0,0) }
 }
-@keyframes atlas-dial {
-  0%,100% { --atlas-turn:0deg; --atlas-lamp:0 }
-  18% { --atlas-lamp:.38 }
-  40% { --atlas-turn:56deg; --atlas-lamp:.25 }
-  65% { --atlas-turn:48deg; --atlas-lamp:.24 }
+@keyframes led-bank {
+  0%,100% { transform:scaleY(.75) }
+  8%,44%,57%,84% { transform:scaleY(.25) }
+  19%,39%,52%,70%,90% { transform:scaleY(.50) }
+  31% { transform:scaleY(.75) }
+  74% { transform:scaleY(0) }
 }
-@keyframes atlas-meter {
-  0%,100% { --atlas-low:1; --atlas-mid:1; --atlas-high:1 }
-  17% { --atlas-low:.65; --atlas-mid:.9; --atlas-high:.57 }
-  34% { --atlas-low:.95; --atlas-mid:.48; --atlas-high:.85 }
-  51% { --atlas-low:.7; --atlas-mid:1; --atlas-high:.7 }
-  72% { --atlas-low:.9; --atlas-mid:.69; --atlas-high:.91 }
-  85% { --atlas-low:.8; --atlas-mid:.94; --atlas-high:.8 }
-}
+@keyframes tempo { 0%,18% { opacity:.06 } 19%,100% { opacity:.93 } }
+.trace-control,.signal-trace,.instrument,.rack-lights,.motion-toggle { display:none }
 @keyframes atlas-signal {
   0% { stroke-dashoffset:1; opacity:0 }
   18% { opacity:.9 }
@@ -53,15 +91,74 @@
   .trace-control:is(:hover,:focus-visible) { color:var(--accent) }
   .trace-control:not(.paused) path+path,.trace-control.paused path:first-child { display:none }
 
-  .art-live .ink-art { animation:atlas-dial 1.2s cubic-bezier(.24,.7,.27,1) }
-  .meter-live .ink-art { animation-name:atlas-meter }
+  .rack { position:relative }
+  .rack-lights {
+    display:block; position:absolute; inset:0; width:100%; height:100%;
+    fill:#14151b; opacity:.94; pointer-events:none;
+  }
+  .rack-lights rect {
+    transform-box:fill-box; transform-origin:top center;
+    animation:led-bank 2.25s steps(1,end) infinite paused
+  }
+  .rack-lights .tempo { animation:tempo .625s linear infinite paused }
+  .trace-live .rack-lights rect { animation-play-state:running }
+  #catalog .results { gap:10px; flex-wrap:wrap }
+  #catalog .motion-toggle {
+    display:inline-flex; align-items:center; gap:8px; padding:3px 0 3px 6px;
+    line-height:1.4; font-weight:500; font-size:13px; color:var(--muted);
+    margin-left:auto; text-decoration:none; order:2
+  }
+  .motion-toggle span {
+    position:relative; width:28px; height:16px; border-radius:10px; background:var(--muted);
+    pointer-events:none; transition:background .18s
+  }
+  .motion-toggle span:after {
+    content:""; position:absolute; inset:3px auto auto 3px; width:10px; height:10px;
+    background:var(--panel); border-radius:50%; transition:transform .2s
+  }
+  .motion-toggle[aria-checked=true] span { background:var(--a) }
+  .motion-toggle[aria-checked=true] span:after { transform:translateX(12px) }
+  .art-live { --motion-time:1.9s }
+  .art-live .ink-art,.instrument {
+    animation:atlas-gesture var(--motion-time) cubic-bezier(.34,.035,.25,1),
+              atlas-travel var(--motion-time) linear;
+  }
+  /* Reels and rotors gather speed and coast to a stop. The signal follows
+     the same clock as the moving part. */
+  .art-live .ink-art:is([data-part=reels],[data-part=tape],[data-part=rotary],[data-part=leslie-cab],[data-part=leslie],[data-part=looper]) {
+    animation-timing-function:cubic-bezier(.34,.035,.25,1),cubic-bezier(.24,.025,.43,1)
+  }
+  .instrument {
+    display:block; position:absolute; right:5%; top:44%; width:clamp(25px,calc(48% - 78px),46px);
+    color:var(--print); fill:none; stroke:currentColor; stroke-width:1.55;
+    stroke-linecap:round; stroke-linejoin:round; pointer-events:none;
+    animation-name:atlas-gesture,atlas-accent;
+    animation-timing-function:cubic-bezier(.34,.035,.25,1),ease;
+    animation-fill-mode:both
+  }
+  .instrument .index-needle {
+    stroke:var(--accent-ink); stroke-width:3;
+    transform:rotate(calc(-56deg + var(--atlas-turn)))
+  }
+  .instrument .dial-track {
+    stroke:var(--accent-ink); stroke-width:2.2;
+    stroke-dasharray:1; animation:dial-readout var(--motion-time) cubic-bezier(.34,.035,.25,1) both
+  }
+  .instrument.gain-meter { width:clamp(33px,17%,51px) }
+  .gain-meter .index-needle { stroke-width:2.4; transform:rotate(calc(var(--atlas-swing) * 43deg)) }
+  @media(max-width:495px) and (min-width:351px) {
+    [href="#block/amp"] .instrument { right:4px; top:17px; width:25px }
+    .instrument { right:4%; width:31px }
+    #catalog .results { gap:4px; font-size:12px }
+    #catalog .motion-toggle { font-size:12px; gap:6px }
+  }
   .signal-trace {
     display:block; pointer-events:none; color:var(--accent-ink); fill:none;
     stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round
   }
   .signal-trace path {
     vector-effect:non-scaling-stroke; stroke-dasharray:1; opacity:0;
-    animation:atlas-signal .9s ease-out both
+    animation:atlas-signal 1.24s ease-out both
   }
   .signal-trace path+path { stroke-opacity:.5 }
   .board .signal-trace {
@@ -71,7 +168,7 @@
   .board:not(:has(small)) .signal-trace { top:50% }
   .signal-in { left:3% }
   .signal-out { right:3% }
-  .signal-out path { animation-delay:.21s }
+  .signal-out path { animation-delay:.32s }
   .signal-head { width:0; flex:1; max-width:105px; margin-right:auto; height:22px; color:var(--accent) }
   .signal-head path { animation-delay:.14s }
   .cardfoot .ui-icon,.shelf-icon .ink-art,.model-art .ink-art { transition:transform .2s ease-out }
@@ -113,4 +210,33 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .card:hover,.card:hover .ink-art { transform:none }
+  .rack-lights,.instrument,.signal-trace { display:none }
+}
+
+
+/* Small index controls use a single short response on hover or keyboard focus. */
+.indexmodes [data-mode=params] path:nth-child(n+4) { fill:var(--soft) }
+.indexmodes [data-mode=params][aria-pressed=true] path:nth-child(n+4) { fill:var(--panel) }
+@keyframes section-key {
+  45% { transform:scale(.72); fill:currentColor; fill-opacity:.38 }
+}
+@keyframes section-step {
+  45% { transform:translateY(var(--shift)) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.icons-off) .indexmodes button:is(:hover,:focus-visible) path {
+    transform-box:fill-box; transform-origin:center;
+    animation-duration:.57s; animation-timing-function:cubic-bezier(.25,.6,.28,1)
+  }
+  .indexmodes [data-mode=blocks]:is(:hover,:focus-visible) path { animation-name:section-key }
+  .indexmodes [data-mode=blocks] path:nth-child(2) { animation-delay:55ms }
+  .indexmodes [data-mode=blocks] path:nth-child(4) { animation-delay:110ms }
+  .indexmodes [data-mode=blocks] path:nth-child(3) { animation-delay:165ms }
+  .indexmodes [data-mode=models]:is(:hover,:focus-visible) path:not(:nth-child(2)) { animation-name:section-step; --shift:-2px }
+  .indexmodes [data-mode=models]:is(:hover,:focus-visible) path:last-child { --shift:2px }
+  .indexmodes [data-mode=params]:is(:hover,:focus-visible) path:nth-child(n+4) { animation-name:section-step; --shift:6px }
+  .indexmodes [data-mode=params]:is(:hover,:focus-visible) path:nth-child(5) { --shift:-7px; animation-delay:55ms }
+  .indexmodes [data-mode=params]:is(:hover,:focus-visible) path:last-child { --shift:8px; animation-delay:110ms }
+  .icons-off .indexmodes .ui-icon path { animation:none!important }
+  .icons-off :is(.card,.shelf-card,.illustrated-row,.ab-title):is(:hover,:focus-visible) .ink-art { transform:none }
 }

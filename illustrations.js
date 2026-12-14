@@ -4,7 +4,7 @@ const glyphPaths = {
   record: 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM14.7 12a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 0 1 5.4 0ZM6 11q.8-4 5-5m7 7q-.8 4-5 5',
   book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   models: 'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
-  params: 'M5 3v4m0 5v9m7-18v10m0 5v3m7-18v2m0 5v11M2.5 7h5v5h-5Zm7 6h5v5h-5Zm7-8h5v5h-5Z',
+  params: 'M5 3v18M12 3v18M19 3v18M2.5 7h5v5h-5ZM9.5 13h5v5h-5ZM16.5 5h5v5h-5Z',
   compare: 'M9 4H4q-1 0-1 1v14q0 1 1 1h5M15 4h5q1 0 1 1v14q0 1-1 1h-5M12 2v20',
   search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5',
   down: 'M12 3v17m-7-7 7 7 7-7',
@@ -18,7 +18,9 @@ const glyphPaths = {
   minus: 'M5 12h14'
 };
 function glyph(name) {
-  return '<svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphPaths[name]+'"/></svg>';
+  // Independent panel parts keep the slider tracks still.
+  const paths = ['blocks','models','params'].includes(name) ? glyphPaths[name].split(/(?=M)/) : [glyphPaths[name]];
+  return '<svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths.map(d=>'<path d="'+d+'"/>').join('')+'</svg>';
 }
 function drawInterface() {
   for(const node of document.querySelectorAll('[data-glyph]')) node.outerHTML=glyph(node.dataset.glyph);
@@ -55,7 +57,7 @@ function drawArt(art, accessibleName = '') {
   const description = accessibleName
     ? 'role="img" aria-label="' + esc(accessibleName) + '"'
     : 'aria-hidden="true"';
-  return '<svg class="ink-art" viewBox="0 0 120 78" fill="none" focusable="false" ' + description +
+  return '<svg class="ink-art" data-part="'+esc(art.symbol)+'" viewBox="0 0 120 78" fill="none" focusable="false" ' + description +
     '><use href="' + artReference(art) + '"></use></svg>';
 }
 
