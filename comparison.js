@@ -58,7 +58,7 @@ function comparePanel(b, a, other) {
     '<label>选择分组<select id="ab-family">' + options(groups.map((g,i)=>[i,g.title+' · '+g.items.length]),index) + '</select></label>' : '') +
     '<label>与此型号对比<select id="ab-other">' +
     options(groups[index].items.map(m=>[m.name,m.name]),c.name)+'</select></label>' +
-    '<a class="pill" href="'+comparisonPath(b,c,a)+'">⇄ 交换</a></div>';
+    '<a class="pill" href="'+comparisonPath(b,c,a)+'">'+glyph('swap')+'交换</a></div>';
   const duo = render => '<div class="ab-duo">' + [a,c].map((m,i)=>'<div>'+render(m,i)+'</div>').join('')+'</div>';
   const row = (name,render) => '<section class="ab-row"><h3>'+name+'</h3>'+duo(render)+'</section>';
   const names = duo((m,i)=>'<a class="ab-title" href="'+itemPath(b,m,'model')+'">'+modelThumbnail(b,m)+

@@ -6,7 +6,53 @@ const mapping=[
 ['amp','Amp','AMP','amp','amp'],['cab','Cab','CAB','cab','cab'],['drive','Drive','DRV','drive','drive'],['delay','Delay','DLY','time','delay'],['reverb','Reverb','REV','time','reverb'],['pitch','Pitch','PIT','pitch','pitch'],['nam','NAM Player','NAM','cab',''],['compressor','Compressor','CMP','dyn','compressor'],
 ['in','Input','IN','route','in'],['out','Output','OUT','route','out'],['chorus','Chorus','CHO','mod','chorus'],['crossover','Crossover','XVR','eq','crossover'],['dnd','Dynamic Distortion','DND','drive',''],['enhancer','Enhancer','ENH','mod','enhancer'],['filter','Filter','FIL','eq','filter'],['flanger','Flanger','FLG','mod','flanger'],['formant','Formant','FRM','pitch','formant'],['gate','Gate/Expander','GTE','dyn','gate'],['geq','Graphic EQ','GEQ','eq','geq'],['ir','IR Player','IRP','cab',''],['looper','Looper','LPR','route','looper'],['megatap','Megatap Delay','MGT','time','megatap'],['mixer','Mixer','MIX','route','mixer'],['mbc','Multiband Compressor','MBC','dyn','mbc'],['mux','Multiplexer','MUX','route','mux'],['multitap','Multitap Delay','MTD','time','multitap'],['peq','Parametric EQ','PEQ','eq','peq'],['phaser','Phaser','PHA','mod','phaser'],['plex','Plex Delay','PLX','time','plex'],['rta','Realtime Analyzer','RTA','route','rta'],['resonator','Resonator','RES','pitch','resonator'],['ring','Ring Modulator','RNG','pitch','ring'],['rotary','Rotary','ROT','mod','rotary'],['midi','Scene MIDI','MIDI','route',''],['send','Send','SND','route','send'],['return','Return','RTN','route','return'],['synth','Synth','SYN','pitch','synth'],['tentap','Ten-Tap Delay','TTD','time','tentap'],['tonematch','Tone Match','TMA','cab','tonematch'],['tremolo','Tremolo/Panner','TRM','mod','tremolo'],['vocoder','Vocoder','VOC','pitch','vocoder'],['volume','Volume/Pan','VOL','route','volume'],['wah','Wahwah','WAH','eq','wah']
 ];
-const tint={amp:'#d5ddca',cab:'#e4dec9',drive:'#efd9bf',time:'#d2e1df',mod:'#d6dfeb',pitch:'#dfd9e9',eq:'#dce4cd',dyn:'#e1e1c7',route:'#dce2dd'};
+// Short captions fit the grid. The full descriptions remain in the detail sheets.
+const cardDescriptions={
+  "amp": "从前级到功率管，听不同的放大电路怎样响应拨弦力度。",
+  "cab": "挑选箱体和话筒，移动拾音位置，最多可混合四路声音。",
+  "drive": "低增益时用来推前级，接清音音箱则能听清踏板的失真。",
+  "delay": "设好回声的节拍，再让每次重复逐渐变暗或左右移动。",
+  "reverb": "从小房间到音乐厅，分别调整空间大小和尾音长短。",
+  "pitch": "按调式为旋律配和声，也能整体变调或用踏板做滑音。",
+  "nam": "载入捕获文件，重现箱头或踏板在特定旋钮设置下的响应。",
+  "compressor": "缩小轻拨与重拨的音量差，放慢起压速度来保留音头。",
+  "in": "把乐器或电脑回放接入网格，用噪声门压低停奏时的底噪。",
+  "out": "将多行声音混合送出，还能为每个场景单独调整响度。",
+  "chorus": "叠入轻微变速的短延时，听起来像几把吉他在齐奏。",
+  "crossover": "把高低频分开处理，给贝斯高频加失真时可保留干净的低频。",
+  "dnd": "让轻拨保留原声，重拨时只在选定的频段增加失真。",
+  "enhancer": "把单声道吉他铺宽，合回单声道时再听低频有没有变薄。",
+  "filter": "固定截止频率来修整音色，或让拨弦力度带动哇音扫频。",
+  "flanger": "极短的延时扫出一串频谱峰谷，加大反馈能听到喷气机声。",
+  "formant": "踩动表情踏板，让吉他在三个元音之间连续过渡。",
+  "gate": "放在失真之后、混响之前，压低停奏时的底噪并保留混响尾音。",
+  "geq": "推拉滑杆调整各频段，放在音箱前还能改变哪些频率先失真。",
+  "ir": "串联或并联两路脉冲响应，为吉他加入箱体音色或房间残响。",
+  "looper": "把循环录音放在音箱前，反复播放同一段干声来调音色。",
+  "megatap": "沿曲线排布回声，让节奏由疏到密或由密到疏。",
+  "mixer": "把几路立体声混在一起，逐路调整音量和相对延时。",
+  "mbc": "只压住闷音时突出的低频，保留中高频原有的力度变化。",
+  "mux": "在同一预设内切换吉他、电脑回放或不同的效果链。",
+  "multitap": "为四道回声分别设置时间、音量和声像，编排左右呼应的节奏。",
+  "peq": "独听一个频段找出刺耳的拨片声，再收窄带宽做小幅削减。",
+  "phaser": "把相位改变后的声音混回原音，长音里能听到峰谷来回扫动。",
+  "plex": "让多条延时线互相反馈，把稀疏的回声叠成绵密的残响。",
+  "rta": "在效果链任意位置查看实时频谱，信号保持原样通过。",
+  "resonator": "四路谐振可分别定音，让闷弦或敲击声带上清晰的音高。",
+  "ring": "让振荡器与琴音相乘，开启跟踪后金属音会随旋律变化。",
+  "rotary": "切换转速时，细听低音转鼓和高音号角各自的加速与减速。",
+  "midi": "切换场景时自动发送 MIDI 指令，同步外部合成器或效果器。",
+  "send": "把一路声音送往同编号的返回模块，同时保留原来的直通信号。",
+  "return": "接回发送模块的声音，跨行延长效果链，或构成反馈回路。",
+  "synth": "弹奏单音带动三个振荡器，轻微调偏音高就能听到声部漂移。",
+  "tentap": "敲出一串回声的节奏，再调量化程度，保留细微的时间差。",
+  "tonematch": "先让增益和动态接近参考吉他轨，再匹配两者的频谱。",
+  "tremolo": "让音量按节奏起伏，或让吉他声在左右声道间来回移动。",
+  "vocoder": "对着话筒说话，同时弹响和弦，让吉他跟着口型发音。",
+  "volume": "让每个音自动渐入，或把模块放在失真后，踩踏板控制响度。",
+  "wah": "从脚跟踩到脚尖，让共振峰从低频扫到高频。"
+};
+const tint={amp:'#238873',cab:'#ad753c',drive:'#bc613c',time:'#257e9c',mod:'#546eb2',pitch:'#875ca3',eq:'#518044',dyn:'#8e7824',route:'#55747c'};
 const el=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const str=v=>Array.isArray(v)?v.join(' · '):String(v??'');
@@ -95,10 +141,10 @@ modelRows.forEach(r=>{
  r.search=norm([nameText(r.b),describe(r.item),...families].join(' '));
 });
 parameterIndex.forEach(r=>r.search=norm(nameText(r.b)+' '+(r.m?describe(r.m):'')+' '+paramText(r.item)));
-blockRows.forEach(r=>{const b=r.b;r.search=norm([nameText(b),b.intro,...b.models.map(describe),...b.params.map(paramText),...works.filter(w=>w.targets.some(t=>t.b===b)).map(w=>w.title)].join(' '));});
+blockRows.forEach(r=>{const b=r.b;r.search=norm([nameText(b),b.intro,cardDescriptions[b.id],...b.models.map(describe),...b.params.map(paramText),...works.filter(w=>w.targets.some(t=>t.b===b)).map(w=>w.title)].join(' '));});
 const indexes={blocks:{title:'模块',rows:blockRows},models:{title:'模型与模式',rows:modelRows},params:{title:'参数',rows:parameterIndex}};
 const opt=(v,label)=>'<option value="'+esc(v)+'">'+esc(label)+'</option>';
-const modeButtons=()=>Object.entries(indexes).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+v.title+' <small>'+v.rows.length+'</small></button>').join('');
+const modeButtons=()=>Object.entries(indexes).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+glyph(k)+v.title+' <small>'+v.rows.length.toLocaleString('en-US')+'</small></button>').join('');
 let mode='blocks',limit=32,wlimit=24,section='catalog',returnHash='#catalog',openFrom=null,detailKey='',localLimit=25;
 let indexAxis='',indexFamily='',lastModelShelf=null;
 let dialogShelf={url:'',query:'',limit:25};
@@ -116,9 +162,12 @@ function icon(b){return drawArt(illustration(b));}
 function blockCard(b){
  const sample=moduleExample(b),art=sample?.art||illustration(b);
  const drawing=drawArt(art,sample?sample.model.name+' · '+art.kind+' · '+art.label:art.label);
- return '<a class="card" href="'+path(b)+'"><div class="board" style="--tint:'+tint[b.category]+'">'+drawing+
-  '<div class="board-label"><span class="code">'+esc(b.code)+'</span>'+(sample?'<small>例 · '+esc(sample.model.name)+'</small>':'')+'</div></div>'+
-  '<div class="cb"><small>'+esc(categories[b.category])+' · '+esc(b.zh)+'</small><h3 lang="en">'+esc(b.name)+'</h3><p>'+esc(b.intro)+'</p><div class="cardfoot">'+(b.models.length?b.models.length+' 个模型／模式 · ':'')+b.params.length+' 项参数</div></div></a>';
+ const counts=[b.models.length && b.models.length+' 个型号/模式', b.params.length+' 项参数'].filter(Boolean);
+ return '<a class="card" href="'+path(b)+'" style="--tint:'+tint[b.category]+'">'+
+   '<div class="board"><span class="code">'+esc(b.code)+'</span>'+drawing+
+   (sample?'<small>例 · '+esc(sample.model.name)+'</small>':'')+'</div>'+
+   '<div class="cb"><h3><span lang="en">'+esc(b.name)+'</span><small>'+esc(b.zh)+'</small></h3><p>'+esc(cardDescriptions[b.id]||b.intro)+'</p>'+
+   '<div class="cardfoot">'+counts.join(' · ')+glyph('arrow')+'</div></div></a>';
 }
 function rowHTML(r){
  const {item,b,type,m}=r, model=type==='model';
@@ -139,9 +188,9 @@ function renderList(){
   if(b)lastModelShelf={b,url:browserPath(false,b,indexAxis,indexFamily),label:indexFamily||b.name};
   return;
  }
- el('q').placeholder='搜索模块、原型、风格或英文参数名';
+ el('q').placeholder='搜索模块、原型、风格或参数';
  const results=indexes[mode].rows.filter(r=>(!bid||r.b.id===bid)&&(!g||r.b.category===g)&&contains(r.search,words));
- el('count').textContent='显示 '+Math.min(limit,results.length)+' / '+results.length+' 个'+indexes[mode].title+'条目';
+ el('count').textContent='已显示 '+Math.min(limit,results.length)+' / '+results.length+' '+(mode==='blocks'?'个模块':'项参数');
  el('list').innerHTML=results.length?results.slice(0,limit).map(r=>mode==='blocks'?blockCard(r.b):rowHTML(r)).join(''):'<p class="empty">没有匹配条目。可以缩短关键词，或清除分类筛选。</p>';
  el('more').innerHTML=moreBtn('next',results.length-limit,32,'项');
 }
@@ -156,16 +205,18 @@ function renderWorks(){
  el('wcount').textContent=hits.length+' 条作品、演出与预设记录';el('wlist').innerHTML=hits.length?hits.slice(0,wlimit).map(w=>workBox(w)).join(''):'<p class="empty">没有匹配的作品资料。</p>';el('wmore').innerHTML=moreBtn('nextwork',hits.length-wlimit,24,'条');
 }
 function setSection(s){section=s;for(const k of ['catalog','works','guide'])el(k).hidden=s!==k;
- el('home').hidden=s!=='catalog';document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===s));}
+ el('home').hidden=s!=='catalog';document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===s);if(a.dataset.nav===s)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 const tabs={overview:'概览',models:'模型与模式',params:'可调参数',works:'作品与出处'};
 function sources(b){return '<div class="links">'+b.sources.map(s=>ref(s.url,s.title||s.label)).join('')+'</div>';}
 function renderDetailHead(b,title,sub,active,model){
  const art=detailArt(b,model);
- el('dhead').innerHTML='<div class="dhero"><div class="dtop"><span>'+esc(b.code)+' / '+esc(categories[b.category])+'</span><div class="dactions"><button id="copy" type="button">复制链接</button><button id="close" type="button" aria-label="关闭详情">关闭</button></div></div><div class="illustrated-heading">'+art.image+'<div><h2 id="dtitle">'+esc(title)+'</h2><p>'+esc(sub)+'</p></div></div>'+art.caption+'</div>';
- el('dtabs').innerHTML='<div class="tabs" aria-label="模块内导航">'+Object.entries(tabs).map(([k,label])=>'<a class="'+(active===k?'active':'')+'" href="'+path(b,k)+'">'+label+(k==='models'?' '+b.models.length:k==='params'?' '+b.params.length:'')+'</a>').join('')+'</div>';
+ el('detail').style.setProperty('--tint',tint[b.category]);
+ el('toolbar').innerHTML='<span>'+esc(b.code)+' / '+esc(categories[b.category])+'</span><div class="dactions"><button id="copy" type="button">'+glyph('link')+'复制链接</button><button id="close" type="button" aria-label="关闭详情" title="关闭详情">'+glyph('close')+'</button></div>';
+ el('dhead').innerHTML='<div class="dhero"><div class="illustrated-heading">'+art.image+'<div><h2 id="dtitle">'+esc(title)+'</h2><p>'+esc(sub)+'</p></div></div>'+art.caption+'</div>';
+ el('dtabs').innerHTML='<div class="tabs" aria-label="模块内导航">'+Object.entries(tabs).map(([k,label])=>'<a class="'+(active===k?'active':'')+'" href="'+path(b,k)+'">'+label+(['models','params'].includes(k)?' <small>'+b[k].length+'</small>':'')+'</a>').join('')+'</div>';
 }
 function paramBox(b,p,extra=false,m=null){return '<article class="paramrow"><a href="'+(m?knobPath(b,m,p):itemPath(b,p,'param'))+'"><strong>'+esc(p.name)+'</strong></a><p>'+esc(p.detail)+'</p>'+(p.condition?'<div class="condition">适用条件　'+esc(p.condition)+'</div>':'')+(p.range?'<div class="range">范围／选项　'+esc(str(p.range))+(p.rangeSource?' · '+ref(p.rangeSource,'2026.07 编辑器范围记录'):'')+'</div>':'')+(p.source||extra?'<div class="links">'+ref(p.source||b.sources[0]?.url,'参数出处')+'</div>':'')+'</article>';}
-function localSearch(label,options){return '<div class="filterline dsearch"><label class="search"><span aria-hidden="true"></span><input type="search" id="dq" aria-label="'+label+'" placeholder="'+label+'"></label>'+(options?.length?'<select id="dgroup" aria-label="详情分组">'+opt('','全部分组')+options.map(g=>opt(g,g)).join('')+'</select>':'')+'</div><div id="dresults" class="results" role="status"></div><div id="ditems"></div><div id="dmore"></div>';}
+function localSearch(label,options){return '<div class="filterline dsearch"><label class="search">'+glyph('search')+'<input type="search" id="dq" aria-label="'+label+'" placeholder="'+label+'"></label>'+(options?.length?'<select id="dgroup" aria-label="详情分组">'+opt('','全部分组')+options.map(g=>opt(g,g)).join('')+'</select>':'')+'</div><div id="dresults" class="results" role="status"></div><div id="ditems"></div><div id="dmore"></div>';}
 function localParameters(b,query='',group=''){
  const words=terms(query);
  const hits=b.params.filter(i=>(!group||i.group===group)&&contains(norm(paramText(i)),words));
@@ -194,7 +245,8 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
   const modelSources='<h3>资料来源</h3><div class="links">'+ref(m.source,'模型出处')+comparisonReference(m)+'</div>'+links;
   const nav=(key,label)=>'<a class="'+(modelTab===key?'active':'')+'" href="'+modelURL+(key==='overview'?'':'/'+key)+'">'+label+'</a>';
   const shelf=lastModelShelf?.b===b?lastModelShelf:{url:browserPath(true,b,modelAxis(b),modelFamily(b,m,modelAxis(b))),label:modelFamily(b,m,modelAxis(b))};
-  el('dtabs').innerHTML='<div class="tabs" aria-label="型号内导航"><a href="'+esc(shelf.url)+'">返回 '+esc(shelf.label)+'</a>'+nav('overview','型号概览')+(b.models.length>1?nav('compare','型号对比'):'')+nav('params','型号参数')+nav('works','作品与出处')+'<a href="'+path(b)+'">所属模块 · '+esc(b.name)+'</a></div>';
+  el('toolbar').firstElementChild.innerHTML='<a class="back-shelf" href="'+esc(shelf.url)+'">'+glyph('back')+'<span>返回<span class="destination"> '+esc(shelf.label===b.name?'型号列表':shelf.label)+'</span></span></a><a class="parent-block" href="'+path(b)+'"><span class="block-name">'+esc(b.name)+'</span>模块概览</a>';
+  el('dtabs').innerHTML='<div class="tabs" aria-label="型号内导航">'+nav('overview','型号概览')+(b.models.length>1?nav('compare','型号对比'):'')+nav('params','型号参数')+nav('works','作品与出处')+'</div>';
   if(modelTab==='compare'){
    html=comparePanel(b,m,other);
   }else if(modelTab==='works'){
@@ -218,7 +270,7 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
  }else if(tab==='works'){
   html=allWorks.map(w=>workBox(w,false)).join('')||'<p class="sub">现有资料未能把这个模块对应到具体作品。</p>';html+='<h3>模块资料来源</h3>'+links;
  }else{
-  html='<h3>信号与听感</h3><p class="summary">'+esc(b.intro)+'</p>'+(b.compareHint?'<aside class="comparison-note"><strong>比较重点</strong><p>'+esc(b.compareHint)+'</p></aside>':'')+'<div class="inlineactions">'+(b.models.length?'<a class="pill" href="'+path(b,'models')+'">浏览 '+b.models.length+' 个模型与模式</a>':'')+(b.params.length?'<a class="pill" href="'+path(b,'params')+'">查阅 '+b.params.length+' 项参数</a>':'')+'</div>';
+  html='<h3>信号与听感</h3><p class="summary">'+esc(cardDescriptions[b.id]||b.intro)+'</p>'+(b.compareHint?'<aside class="comparison-note"><strong>比较重点</strong><p>'+esc(b.compareHint)+'</p></aside>':'')+'<div class="inlineactions">'+(b.models.length?'<a class="pill" href="'+path(b,'models')+'">浏览 '+b.models.length+' 个模型与模式</a>':'')+(b.params.length?'<a class="pill" href="'+path(b,'params')+'">查阅 '+b.params.length+' 项参数</a>':'')+'</div>';
   if(b.models.length>1){
    const demo=({amp:'Brit 800 2203 High',drive:'T808 OD',cab:'4x12 Friedman GB',delay:'Mono Tape',reverb:'Plate: Large Plate',pitch:'Dual Detune',chorus:'Japan CE-1 Chorus',phaser:'Script 90'})[b.id];
    const a=b.models.find(m=>m.name===demo)||b.models[0];
@@ -236,6 +288,7 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
   if(allWorks.length)html+='<h3>作品与演出</h3>'+workBox(allWorks[0],false);
   html+='<h3>资料来源</h3>'+links;
  }
+ el('dtabs').querySelector('.active')?.setAttribute('aria-current','page');
  el('dbody').className='detailbody';el('dbody').innerHTML=html;
  if(modelTab==='compare')bindComparison(b,selected);
  if(el('dq')){
@@ -258,7 +311,7 @@ function showDialog(b,tab='overview',selected=null,type='',owner=null,modelTab='
   if(el('dgroup'))el('dgroup').onchange=()=>{localLimit=25;update();};
   el('dmore').onclick=e=>{if(e.target.id==='localmore'){localLimit+=25;update();}};update();
  }
- el('dscroll').scrollTop=0;if(changing)el('close').focus({preventScroll:true});
+ el('dscroll').scrollTop=0;if(changing)dlg.focus({preventScroll:true});
 }
 function leaveDialog(){const dlg=el('detail');if(dlg.open){dlg.close();document.body.style.overflow='';detailKey='';if(openFrom?.isConnected)openFrom.focus({preventScroll:true});}}
 function route(initial=false){
@@ -306,7 +359,7 @@ el('detail').addEventListener('click',async e=>{
   zoom.setAttribute('aria-expanded',String(expanded));zoom.title=action;zoom.setAttribute('aria-label',action+' · '+zoom.dataset.artName);return;
  }
  if(e.target.id==='close'||e.target===el('detail'))closeDetail();
- if(e.target.id==='copy'){const copyBtn=e.target;try{await navigator.clipboard.writeText(location.href);copyBtn.textContent='已复制';}catch{const input=document.createElement('input');input.value=location.href;copyBtn.after(input);input.select();copyBtn.textContent='复制所选网址';}}
+ if(e.target.id==='copy'){const copyBtn=e.target;try{await navigator.clipboard.writeText(location.href);copyBtn.innerHTML=glyph('check')+'已复制';}catch{const input=document.createElement('input');input.value=location.href;input.setAttribute('aria-label','复制当前网址');copyBtn.replaceWith(input);input.select();}}
 });
 function syncIndex(){
  const b=byId.get(el('blockfilter').value);
@@ -334,5 +387,7 @@ box('用踏板、LFO 和场景控制参数','<p>支持 Modifier 的旋钮可以�
 box('并联效果与旁通','<p>串联延时要让旧回声自然结束，可试 Mute FX In。并联湿声支路可用 Kill Dry 或合适的全湿设置，再用 Mute In 让尾音衰减。Thru 会让输入直接穿过；Mute Out 会切断输出。各块提供的旁通选项有差异。</p><div class="links">'+ref(guidePdf+'#page=5','公共混合、旁通及输入控制 · 印刷页 4–5')+'</div>')+
 box('怎样判断作品证据','<p>优先列艺人演示、巡演预设、制作人访谈与原型厂商记录。记录注明了曲名、版本和能确认的设备。历史录音可用于听辨原型，但使用 Axe-Fx III 的依据以明确写出本机的演出或预设为准。</p><div class="links">'+ref('https://www.fractalaudio.com/gift-of-tone/','Fractal 艺人原始预设')+ref('https://www.g66.eu/en/artists/artist-tone-tours','G66 · 艺人现场音色拆解')+'</div>')+
 box('参数显示与覆盖范围','<p>当前资料以官方公开的模块、型号和可编辑控制为依据，另结合 Axe-Edit 枚举、历史固件说明及逐模块来源。某些选项只在特定 Type、通道或 Expert 页面出现。各设备固件、外部载入的 NAM 捕捉、第三方和用户 IR 会改变可用内容。没有可靠记录的范围、默认值和作品归属均留空。</p><div class="links">'+ref('https://www.fractalaudio.com/axe-edit-iii/','Axe-Edit III')+ref('https://www.fractalaudio.com/iii/','Axe-Fx III 产品照片 · Fractal')+'</div>');
-el('totals').textContent=blocks.length+' 类模块 · '+modelRows.length+' 个模型与模式 · '+paramRows.length+' 项模块参数';
+drawInterface();
+el('totals').innerHTML=[[blocks.length,'类模块'],[modelRows.length,'个模型与模式'],[paramRows.length,'项模块参数']]
+ .map(([n,label])=>'<span><b>'+n.toLocaleString('en-US')+'</b> '+label+'</span>').join('');
 setupFilters();renderList();setSection('catalog');route(true);window.addEventListener('hashchange',()=>route());if(location.hash==='#catalog'||location.hash.startsWith('#index/'))requestAnimationFrame(()=>el('catalog').scrollIntoView());

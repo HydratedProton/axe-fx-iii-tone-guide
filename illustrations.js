@@ -1,3 +1,45 @@
+// One 24-unit grid for small actions. Diagrams use a separate, larger canvas below.
+const glyphPaths = {
+  blocks: 'M4 3h5q1 0 1 1v5q0 1-1 1H4q-1 0-1-1V4q0-1 1-1ZM15 3h5q1 0 1 1v5q0 1-1 1h-5q-1 0-1-1V4q0-1 1-1ZM4 14h5q1 0 1 1v5q0 1-1 1H4q-1 0-1-1v-5q0-1 1-1ZM15 14h5q1 0 1 1v5q0 1-1 1h-5q-1 0-1-1v-5q0-1 1-1Z',
+  record: 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM14.7 12a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 0 1 5.4 0ZM6 11q.8-4 5-5m7 7q-.8 4-5 5',
+  book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  models: 'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  params: 'M5 3v4m0 5v9m7-18v10m0 5v3m7-18v2m0 5v11M2.5 7h5v5h-5Zm7 6h5v5h-5Zm7-8h5v5h-5Z',
+  compare: 'M9 4H4q-1 0-1 1v14q0 1 1 1h5M15 4h5q1 0 1 1v14q0 1-1 1h-5M12 2v20',
+  search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5',
+  down: 'M12 3v17m-7-7 7 7 7-7',
+  arrow: 'M3 12h17m-7-7 7 7-7 7',
+  back: 'M20 12H4m7-7-7 7 7 7',
+  link: 'M9 15l6-6m-7 2-3 3a4.3 4.3 0 0 0 6 6l3-3m-4-10 3-3a4.3 4.3 0 0 1 6 6l-3 3',
+  close: 'M5 5l14 14M5 19 19 5',
+  swap: 'M3 8h17l-5-5m6 13H4l5 5',
+  check: 'M4 12l5 5L20 6',
+  plus: 'M5 12h14M12 5v14',
+  minus: 'M5 12h14'
+};
+function glyph(name) {
+  return '<svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphPaths[name]+'"/></svg>';
+}
+function drawInterface() {
+  for(const node of document.querySelectorAll('[data-glyph]')) node.outerHTML=glyph(node.dataset.glyph);
+  // Static oscilloscope traces behind the rack. No animation or external assets.
+  const tracks = [];
+  for(let i=0;i<7;i++) {
+    const d = 'M0 150 C85 150 110 '+(88+i*11)+' 171 '+(88+i*11)+
+      ' S247 '+(248-i*14)+' 289 '+(248-i*14)+' S437 '+(13+i*16)+' 520 '+(13+i*16)+
+      ' S626 '+(248-i*13)+' 682 '+(248-i*13)+' S753 150 800 150';
+    tracks.push('<path d="'+d+'" opacity="'+(.65-i*.08)+'"/>');
+  }
+  el('waves').innerHTML=tracks.join('');
+}
+
+// Follow the script version so that cached diagrams cannot outlive the rest of the UI.
+const spriteQuery = typeof document !== 'undefined' && document.currentScript?.src
+  ? new URL(document.currentScript.src).search : '';
+function artReference(art) {
+  return 'art/' + esc(art.file) + '.svg' + spriteQuery + '#' + esc(art.symbol);
+}
+
 // Model drawings and signal diagrams use the same view box on cards and in the detail panel.
 function illustration(block, model) {
   if (model) {
@@ -14,7 +56,7 @@ function drawArt(art, accessibleName = '') {
     ? 'role="img" aria-label="' + esc(accessibleName) + '"'
     : 'aria-hidden="true"';
   return '<svg class="ink-art" viewBox="0 0 120 78" fill="none" focusable="false" ' + description +
-    '><use href="art/' + esc(art.file) + '.svg#' + esc(art.symbol) + '"></use></svg>';
+    '><use href="' + artReference(art) + '"></use></svg>';
 }
 
 function groupIllustration(block, models) {
@@ -58,6 +100,6 @@ function detailArt(block, model) {
   const caption = model || sample ? '<div class="art-caption"><span>' + esc(exampleTitle + art.kind) + ' · ' + esc(art.label) +
     '</span>' + (art.source && urlOK(art.source) ? ref(art.source, linkLabel) : '') + '</div>' : '';
   const image='<button type="button" class="detail-art" data-zoom-art aria-expanded="false" title="放大图示" aria-label="放大图示 · ' +
-    esc(art.label) + '" data-art-name="' + esc(art.label) + '">' + drawArt(art) + '<span aria-hidden="true" class="art-zoom-sign"></span></button>';
+    esc(art.label) + '" data-art-name="' + esc(art.label) + '">' + drawArt(art) + '<span aria-hidden="true" class="art-zoom-sign">' + glyph('plus') + glyph('minus') + '</span></button>';
   return {image, caption};
 }

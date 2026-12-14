@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const compiledVersion = '4df05994ebd359b54f4e3800';
+  const compiledVersion = '68beb6f816e10328cb04855a';
 
   // Packaging hook: node dist/site-update.js --stamp
   // Hash the files users receive. Normalizing this stamp keeps repeat builds stable.
@@ -82,14 +82,14 @@
     announcedVersion = version;
     notice = document.createElement('aside');
     notice.setAttribute('aria-label', '网站版本更新');
-    notice.style.cssText = 'position:fixed;z-index:2147483646;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;border:1px solid #436856;border-radius:8px;background:#172b22;color:#fff;box-shadow:0 4px 16px #0003;font:15px/1.4 system-ui,sans-serif';
+    notice.style.cssText = 'position:fixed;z-index:2147483646;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;border:1px solid #47706d;border-radius:8px;background:#11292d;color:#fff;box-shadow:0 4px 16px #0003;font:15px/1.4 system-ui,sans-serif';
     const status = document.createElement('span');
     status.setAttribute('role', 'status');
     status.textContent = '图鉴已更新';
     const refresh = document.createElement('button');
     refresh.type = 'button';
     refresh.textContent = '刷新查看';
-    refresh.style.cssText = 'font:inherit;font-weight:650;color:#172b22;background:#acea99;border:0;border-radius:4px;padding:5px 10px;cursor:pointer';
+    refresh.style.cssText = 'font:inherit;font-weight:650;color:#11292d;background:#72e9c6;border:0;border-radius:7px;padding:5px 10px;cursor:pointer';
     refresh.addEventListener('click', function () {
       location.reload();
     });
