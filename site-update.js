@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const compiledVersion = '68beb6f816e10328cb04855a';
+  const compiledVersion = '1e96ed2eba98f446e5938f59';
 
   // Packaging hook: node dist/site-update.js --stamp
   // Hash the files users receive. Normalizing this stamp keeps repeat builds stable.

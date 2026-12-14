@@ -22,7 +22,7 @@ function glyph(name) {
 }
 function drawInterface() {
   for(const node of document.querySelectorAll('[data-glyph]')) node.outerHTML=glyph(node.dataset.glyph);
-  // Static oscilloscope traces behind the rack. No animation or external assets.
+  // Draw the static traces here so they remain visible with motion disabled.
   const tracks = [];
   for(let i=0;i<7;i++) {
     const d = 'M0 150 C85 150 110 '+(88+i*11)+' 171 '+(88+i*11)+

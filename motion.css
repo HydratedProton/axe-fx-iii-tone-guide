@@ -1,0 +1,116 @@
+/* Only the first actual pointer on each illustrated face moves. The SVG still
+   renders normally as a standalone image or without CSS custom properties. */
+@property --atlas-turn { syntax:"<angle>"; inherits:true; initial-value:0deg }
+@property --atlas-lamp { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --atlas-low { syntax:"<number>"; inherits:true; initial-value:1 }
+@property --atlas-mid { syntax:"<number>"; inherits:true; initial-value:1 }
+@property --atlas-high { syntax:"<number>"; inherits:true; initial-value:1 }
+.trace-control,.signal-trace { display:none }
+@keyframes atlas-scope {
+  from { transform:translate3d(-6%,0,0) }
+  to   { transform:translate3d(7%,0,0) }
+}
+@keyframes atlas-dial {
+  0%,100% { --atlas-turn:0deg; --atlas-lamp:0 }
+  18% { --atlas-lamp:.38 }
+  40% { --atlas-turn:56deg; --atlas-lamp:.25 }
+  65% { --atlas-turn:48deg; --atlas-lamp:.24 }
+}
+@keyframes atlas-meter {
+  0%,100% { --atlas-low:1; --atlas-mid:1; --atlas-high:1 }
+  17% { --atlas-low:.65; --atlas-mid:.9; --atlas-high:.57 }
+  34% { --atlas-low:.95; --atlas-mid:.48; --atlas-high:.85 }
+  51% { --atlas-low:.7; --atlas-mid:1; --atlas-high:.7 }
+  72% { --atlas-low:.9; --atlas-mid:.69; --atlas-high:.91 }
+  85% { --atlas-low:.8; --atlas-mid:.94; --atlas-high:.8 }
+}
+@keyframes atlas-signal {
+  0% { stroke-dashoffset:1; opacity:0 }
+  18% { opacity:.9 }
+  57%,70% { stroke-dashoffset:0; opacity:.95 }
+  100% { stroke-dashoffset:0; opacity:0 }
+}
+@keyframes atlas-swap {
+  from { transform:translate3d(var(--from),0,0) }
+  48% { transform:translate3d(calc(var(--from) / 2),var(--rise),0) scale(.976) }
+  to { transform:none }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .hero .trace {
+    pointer-events:none;
+    animation:atlas-scope 10s ease-in-out alternate infinite paused;
+  }
+  .trace-live .trace { animation-play-state:running }
+  .trace-control {
+    display:grid; place-items:center; position:absolute; right:-4px; bottom:-25px;
+    width:40px; height:40px; padding:0; color:#c4dedc; border-radius:50%
+  }
+  .trace-control svg {
+    width:25px; height:25px; padding:3px;
+    border-radius:50%; border:1px solid #aeebe354; background:#09212975
+  }
+  .trace-control:is(:hover,:focus-visible) { color:var(--accent) }
+  .trace-control:not(.paused) path+path,.trace-control.paused path:first-child { display:none }
+
+  .art-live .ink-art { animation:atlas-dial 1.2s cubic-bezier(.24,.7,.27,1) }
+  .meter-live .ink-art { animation-name:atlas-meter }
+  .signal-trace {
+    display:block; pointer-events:none; color:var(--accent-ink); fill:none;
+    stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round
+  }
+  .signal-trace path {
+    vector-effect:non-scaling-stroke; stroke-dasharray:1; opacity:0;
+    animation:atlas-signal .9s ease-out both
+  }
+  .signal-trace path+path { stroke-opacity:.5 }
+  .board .signal-trace {
+    position:absolute; top:43%; transform:translateY(-50%);
+    width:clamp(12%,calc(50% - 78px),21%); height:32px
+  }
+  .board:not(:has(small)) .signal-trace { top:50% }
+  .signal-in { left:3% }
+  .signal-out { right:3% }
+  .signal-out path { animation-delay:.21s }
+  .signal-head { width:0; flex:1; max-width:105px; margin-right:auto; height:22px; color:var(--accent) }
+  .signal-head path { animation-delay:.14s }
+  .cardfoot .ui-icon,.shelf-icon .ink-art,.model-art .ink-art { transition:transform .2s ease-out }
+  .card:focus-visible { transform:translateY(-3px) }
+  .card:focus-visible .ink-art { transform:scale(1.05) }
+  .card:focus-visible .cardfoot .ui-icon { transform:translateX(3px) }
+  @media (hover:hover) and (pointer:fine) {
+    .card:hover .cardfoot .ui-icon { transform:translateX(3px) }
+    :is(.shelf-card,.illustrated-row,.ab-title):is(:hover,:focus-visible) .ink-art { transform:scale(1.06) }
+  }
+
+  /* Keep the native dialog in the top layer for its exit, where supported.
+     Older engines keep the instant native close and focus behaviour. */
+  #detail {
+    opacity:0; transform:translateY(9px) scale(.987);
+    transition:opacity .13s,transform .14s ease-out,overlay .14s allow-discrete,display .14s allow-discrete
+  }
+  #detail[open] {
+    opacity:1; transform:none; transition-duration:.2s;
+    transition-timing-function:cubic-bezier(.18,.75,.22,1)
+  }
+  #detail::backdrop { opacity:0; transition:opacity .14s,display .14s allow-discrete,overlay .14s allow-discrete }
+  #detail[open]::backdrop { opacity:1 }
+  @starting-style {
+    #detail[open] { opacity:0; transform:translateY(12px) scale(.978) }
+    #detail[open]::backdrop { opacity:0 }
+  }
+  .pair-swap { --gap:14px; overflow-x:clip; isolation:isolate }
+  .pair-swap>div { --from:calc(100% + var(--gap)); --rise:5px; animation:atlas-swap .34s cubic-bezier(.45,0,.22,1) }
+  .pair-swap>div+div { --from:calc(-100% - var(--gap)); --rise:-5px; z-index:1 }
+}
+@media (pointer:coarse),(max-width:700px) {
+  #detail::backdrop { backdrop-filter:none }
+  .trace-control { width:44px; height:44px; bottom:-27px }
+  .pair-swap>div { animation-duration:.28s }
+}
+@media (max-width:700px) {
+  .pair-swap { --gap:8px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .card:hover,.card:hover .ink-art { transform:none }
+}
